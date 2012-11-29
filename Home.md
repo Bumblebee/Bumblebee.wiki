@@ -324,6 +324,7 @@ Suppose our webpage has a table. Each row of the table represents some user, and
 *    A link to the user's profile
 *    A check box indicating whether or not they are active
 *    A select box indicating their favorite color
+
 We would like to be able to interact with any of these elements from our automation.
 
 This block is different from any of the other blocks we've discussed thus far. There can be multiple instances on a page, so to distinguish we must pass it the web element we're talking about. For this type of block we use *SpecificBlock*.
