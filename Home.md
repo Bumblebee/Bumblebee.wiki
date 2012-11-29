@@ -3,7 +3,9 @@ Bumblebee
 
 Bumblebee is a layer on top of the Selenium browser automation framework. It and the accompanying design pattern allow for easy creation of page objects, even on dynamic web pages.
 
-Bumblebee makes browser automation dead simple. Develop page objects quickly by modeling which parts of the page can be interacted with. Then, using Intellisense, we can check what actions are available and chain them together.
+Like other page object models, Bumblebee divides testing into two parts. The page objects model the subject of the testing, and the automation uses the page objects to tell the browser what to do.
+
+Bumblebee standardizes the design of page objects and makes the automation scripting trivial. Develop page objects quickly by modeling which parts of the page can be interacted with. Then in the automation, use Intellisense to browse through the available options and build a script.
 
 The basic idea behind Bumblebee is to break each page down into blocks and elements. Use the classes provided by Bumblebee to model your site into page objects. Consume page objects by writing your automation code. If page objects are well designed, writing the automation code should take no effort at all.
 
