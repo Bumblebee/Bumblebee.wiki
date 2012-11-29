@@ -315,7 +315,7 @@ Session.NavigateTo<HomePage>(url)
     .ProfileLinks.First().Click();
 ```
 
-Lists of Blocks
+Specific Blocks
 ---------------
 
 Child blocks are cool, and so is using linq to play with lists of elements. There's no reason we can't play with lists of blocks! Here's an example where we might do that.
