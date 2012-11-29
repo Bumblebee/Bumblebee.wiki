@@ -151,6 +151,8 @@ Session.NavigateTo<HomePage>(url)
 
 The testcases are fairly readable, even if how they work is dubious. Notice that clicking the log in button requires a generic type parameter. In the context of the test case this snippet automates, we now know where it will (or *should*) end up, so we specify here.
 
+As you can see, I usually put each subject and action on its own line, for readability. 
+
 The selection of the random option from the first example deserves some discussion.
 
 Using Linq
@@ -305,7 +307,8 @@ After we add the ProfileLinks property to a block called *UserSearchResultsBox*,
 
 ```C#
 Session.NavigateTo<HomePage>(url)
-    .UserSearchBox.UsernameField.EnterText("Corey Trevor")
+    .UserSearchBox
+    .UsernameField.EnterText("Corey Trevor")
     .SearchButton.Click()
     .ProfileLinks.First().Click();
 ```
