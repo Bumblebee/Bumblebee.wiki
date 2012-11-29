@@ -376,6 +376,8 @@ Session.NavigateTo<HomePage>(url)
 
 This gives the automation script the power to interact with anything on the page, using very little code.
 
+Because specific blocks require an element to clarify which block you're talking about, specific blocks cannot be the target of elements (you should never write `IClickable<UserTableRow>` because it wouldn't know which row to give you or how). The exception is from inside the specific block itself (inside *UserTableRow* we have `ISelectBox<UserTableRow>`), in which case Bumblebee understands that the only element you could logically be referring to is the parent one (itself).
+
 Conveniences
 ------------
 
