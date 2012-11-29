@@ -391,10 +391,14 @@ To continue an automation without continuing one long expression, use *Session.C
 
 ### Verification
 
-Perform verifications from within your automation expression. Scope returns to where it was before the call. There are specific verification methods for verifying the presence or absence of an element, verifying the text of an element, and verifying the selected/unselected status of an option. For a greater degree of flexibility, you can call *Verify* at any point in your test case, and give a predicate to verify in the form of a lambda expression. The parameter of the lambda expression is the calling object. The example below verifies that a select box has five options and then clicks the first.
+Perform verifications from within your automation expression. Scope returns to where it was before the call. There are specific verification methods for verifying the presence or absence of an element, verifying the text of an element, and verifying the selected/unselected status of an option. For a greater degree of flexibility, you can call *Verify* at any point in your test case, and give a predicate to verify in the form of a lambda expression. The parameter of the lambda expression is the calling object. The example below verifies that a select box has five options and then clicks the last.
 
 ```C#
-SomeSelectBox.Options.Verify(opts => opts.Count() == 5).First().Click();
+...
+.SomeSelectBox.Options
+.Verify(opts => opts.Count() == 5)
+.Last().Click()
+...
 ```
 
 ### Debug printing
