@@ -381,21 +381,34 @@ Because specific blocks require an element to clarify which block you're talking
 
 Conveniences
 ------------
+### Pause
 
-*    Call *Pause(int seconds)* at any point in your automation and execution will pause. Scope will be returned exactly where it was.
+Call *Pause(int seconds)* at any point in your automation and execution will pause. Scope will be returned exactly where it was.
 
-*    To continue an automation without continuing one long expression, use *Session.CurrentBlock* and pass the type of the page you're on.
+### Get the Current Block
 
-*    Perform verifications from with your automation expression. Scope returns to where it was before the call. There are specific verification methods for verifying the presence or absence of an element, verifying the text of an element, and verifying the selected/unselected status of an option. For a greater degree of flexibility, you can call *Verify* at any point in your test case, and give a predicate to verify in the form of a lambda expression. The parameter of the lambda expression is the calling object. The example below verifies that a select box has five options and then clicks the first.
+To continue an automation without continuing one long expression, use *Session.CurrentBlock* and pass the type of the page you're on. This is especially useful when setting up test cases. A suite of tests might start out the same; they go to the site and log in. Then the individual test cases can pick up from there with `Session.CurrentBlock<LoggedInPage>...`.
+
+### Verification
+
+Perform verifications from within your automation expression. Scope returns to where it was before the call. There are specific verification methods for verifying the presence or absence of an element, verifying the text of an element, and verifying the selected/unselected status of an option. For a greater degree of flexibility, you can call *Verify* at any point in your test case, and give a predicate to verify in the form of a lambda expression. The parameter of the lambda expression is the calling object. The example below verifies that a select box has five options and then clicks the first.
 
 ```C#
 SomeSelectBox.Options.Verify(opts => opts.Count() == 5).First().Click();
 ```
 
-*    Debug by printing information within automations. Call *DebugPrint* to print the current object, or pass a function to operate on the object first. The example below clicks the last option of a select box, but first prints the first option's text.
+### Debug printing
+
+Debug by printing information within automations. Call *DebugPrint* to print the current object, or pass a function to operate on the object first. The example below clicks the last option of a select box, but first prints the first option's text.
 
 ```C#
-SomeSelectBox.Options.DebugPrint(opts => opts.First().Text).Last().Click();
+...
+.SomeSelectBox.Options
+.DebugPrint(opts => opts.First().Text)
+.Last().Click()
+...
 ```
 
-*    Frames are easy! They are just blocks. Other blocks can extend them, which causes the frame to be selected before the child block's constructor is even executed. Is the whole site content in a frame? Select the frame in your base block and forget about it.
+### Frames
+
+Frames are easy! They are just blocks. Other blocks can extend them, which causes the frame to be selected before the child block's constructor is even executed. Is the whole site content in a frame? Select the frame in your base block and forget about it.
