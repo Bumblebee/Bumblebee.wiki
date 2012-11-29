@@ -127,19 +127,26 @@ I would like to be able to run automations on my own machine, as well as on some
 Now that our *Session* is set up and instantiated, we can run this automation:
 
 ```C#
-Session.NavigateTo<HomePage>(url).FavoriteColorSelectBox.Options.Random().Click().AboutLink.Click();
+Session.NavigateTo<HomePage>(url)
+    .FavoriteColorSelectBox.Options.Random().Click()
+    .AboutLink.Click();
 ```
 
 or these:
 
 ```C#
-Session.NavigateTo<HomePage>(url).UsernameField.EnterText("randylahey@sunnyvale.org").PasswordField
-.EnterText("password1234").LogInButton.Click<ProfilePage>();
+Session.NavigateTo<HomePage>(url)
+    .UsernameField.EnterText("randylahey@sunnyvale.org")
+    .PasswordField.EnterText("password1234")
+    .LogInButton.Click<ProfilePage>();
 ```
 
 ```C#
-Session.NavigateTo<HomePage>(url).UsernameField.EnterText("invalid").PasswordField.EnterText("invalid")
-.LogInButton.Click<HomePage>().VerifyPresence(By.Id("invalidLoginMessage"));
+Session.NavigateTo<HomePage>(url)
+    .UsernameField.EnterText("invalid")
+    .PasswordField.EnterText("invalid")
+    .LogInButton.Click<HomePage>()
+    .VerifyPresence(By.Id("invalidLoginMessage"));
 ```
 
 The testcases are fairly readable, even if how they work is dubious. Notice that clicking the log in button requires a generic type parameter. In the context of the test case this snippet automates, we now know where it will (or *should*) end up, so we specify here.
@@ -297,8 +304,10 @@ public class HomePage : BaseBlock
 After we add the ProfileLinks property to a block called *UserSearchResultsBox*, we can do this:
 
 ```C#
-Session.NavigateTo<HomePage>(url).UserSearchBox.UsernameField.EnterText("Corey Trevor")
-.SearchButton.Click().ProfileLinks.First().Click();
+Session.NavigateTo<HomePage>(url)
+    .UserSearchBox.UsernameField.EnterText("Corey Trevor")
+    .SearchButton.Click()
+    .ProfileLinks.First().Click();
 ```
 
 Conveniences
