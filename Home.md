@@ -285,6 +285,8 @@ public class UserSearchBox : BaseBlock
 }
 ```
 
+The *GetElement* call in the constructor searches within the current scope, which is the body of the page, as specified in the base block. The `By.Id("userSearchField")` selector in the *UsernameField* property will search within the current scope, an element with class "userSearch". Limited selectors to a scope often makes for simpler selectors.
+
 Suppose there is a user search box on the home page. We can add one like so:
 
 ```C#
@@ -296,7 +298,7 @@ public class HomePage : BaseBlock
     
     public UserSearchBox UserSearchBox
     {
-        get { return new UserSearchBox(session); }
+        get { return new UserSearchBox(Session); }
     }
     
     ...
@@ -312,6 +314,67 @@ Session.NavigateTo<HomePage>(url)
     .SearchButton.Click()
     .ProfileLinks.First().Click();
 ```
+
+Lists of Blocks
+---------------
+
+Child blocks are cool, and so is using linq to play with lists of elements. There's no reason we can't play with lists of blocks! Here's an example where we might do that.
+
+Suppose our webpage has a table. Each row of the table represents some user, and has three things:
+*    A link to the user's profile
+*    A check box indicating whether or not they are active
+*    A select box indicating their favorite color
+We would like to be able to interact with any of these elements from our automation.
+
+This block is different from any of the other blocks we've discussed thus far. There can be multiple instances on a page, so to distinguish we must pass it the web element we're talking about. For this type of block we use *SpecificBlock*.
+
+```C#
+public class UserTableRow : SpecificBlock
+{
+    public UserTableRow(Session session, IWebElement dom) : base(session, dom)
+    {
+    }
+
+    public IClickable<ProfilePage> ProfileLink
+    {
+        get { return new Clickable<ProfilePage>(this, By.ClassName("profileLink")) }
+    }
+    
+    public ICheckbox<UserTableRow> ActiveCheckbox
+    {
+        get { return new Checkbox<UserTableRow>(this, By.ClassName("activeCheckbox")); }
+    }
+
+    public ISelectBox<UserTableRow> FavoriteColorSelectBox
+    {
+        get { return new SelectBox<UserTableRow>(this, By.ClassName("favoriteColorSelect")); }
+    }
+}
+```
+
+Now we can set up the list of blocks.
+
+```C#
+public IEnumerable<UserTableRow> UserTableRows
+{
+    get 
+    {
+        return GetElements(By.CssSelector(".userTable tr")).Select(tr => new UserTableRow(Session, tr));
+    }
+}
+```
+
+Lets say for simplicity that this table is on the home page. Now we can write a test case like this:
+
+```C#
+Session.NavigateTo<HomePage>(url)
+    .UserTableRows.First()
+    .ActiveCheckbox.Check()
+    .FavoriteColorSelectBox.Options.Random.Click()
+    .ProfileLink.Click();
+```
+
+This gives the automation script the power to interact with anything on the page, using very little code.
 
 Conveniences
 ------------
