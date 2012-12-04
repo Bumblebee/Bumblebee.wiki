@@ -1,7 +1,7 @@
 Bumblebee
 =========
 
-Bumblebee is a layer on top of the Selenium browser automation framework. It and the accompanying design pattern allow for easy creation of page objects, even on dynamic web pages.
+Bumblebee is a layer on top of the Selenium browser automation framework. It and the accompanying design pattern allow for standardized creation of page objects, even on dynamic web pages.
 
 Like other page object models, Bumblebee divides testing into two parts. The page objects model the subject of the testing, and the automation uses the page objects to tell the browser what to do.
 
