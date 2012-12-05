@@ -419,22 +419,22 @@ Frames are easy! They are just blocks. Other blocks can extend them, which cause
 
 ### Alerts
 
-Ordinarily if an alert appears you will wind up with an error indicating that you were blocked by a modal dialog. Sometimes, however, you expect an alert to appear during your automation and you'd like to deal with it. Accompanying the *Click* method for clickable elements is the *ClickExpectingAlert* method. It will click the element and return you a block representing the alert.
+Ordinarily if an alert appears you will wind up with an error indicating that you were blocked by a modal dialog. Sometimes, however, you expect an alert to appear during your automation and you'd like to deal with it. For these situations there is a block that represents alerts. 
 
-Say we have a link that deletes a user's profile. Clicking it brings up an alert prompting whether or not you are sure. Canceling stays on the profile page, and accepting goes to the home page. Here are some possible automations:
+Say we have a link that deletes a user's profile. Clicking it brings up an alert prompting whether or not you are sure. Canceling stays on the profile page, and accepting goes to the home page. We should set up the link as an `IClickable<AlertDialog>`. Here are some possible automations:
 
 ```C#
 ...
-.DeleteProfileLink.ClickExpectingAlert()
+.DeleteProfileLink.Click()
 .Accept<HomePage>()
 ...
 ```
 
 ```C#
 ...
-.DeleteProfileLink.ClickExpectingAlert()
+.DeleteProfileLink.Click()
 .Dismiss<ProfilePage>()
 ...
 ```
 
-Alerts can appear due to very convoluted conditions, so the allows the automator to specify in their automation when they expect them to appear, and what they expect to happen once they're handled.
+Alerts can sometimes appear due to very convoluted conditions. In these cases, it is best to set up your clickable item as an *IConditionalClickable*. In your automation, if you expect an alert to appear, you can call `Click<AlertDialog>()`.
