@@ -34,6 +34,8 @@ An element is a user interface item. Examples include links, buttons, checkboxes
 
 Each element on a page gets represented by a property. The most important part of the property is the return type. The type returned should be the interface of the element, for example *ISelectBox*. This is how the user (the person writing the automation test case) can interact with the element. 
 
+### The Interface
+
 The generic type parameter of the return type is where the scope returns to after the element is interacted with. For elements that generally do not change the page, the generic type is typically the type of the parent block (the block of which the element is a property). Suppose there is a select box on our home page for the user to choose their favorite color. We define the property like this:
 
 ```C#
@@ -54,7 +56,7 @@ public IConditionalClickable LogInButton { ... }
 
 Notice there is no generic type parameter; we don't know where it will go so we cannot specify ahead of time.
 
---------------
+### The Implementation
 
 To implement the property, we must return a concrete type. For most cases, each interface's corresponding implementation should suffice (Use *Clickable* for *IClickable*). We diverge from this pattern when a site contains custom UI elements (like jQuery select boxes and such). If the element on the page fits the interface, but is implemented differently, make a custom implementation and use that.
 
@@ -120,9 +122,13 @@ Great! Now what does this buy us?
 Using Page Objects
 ------------------
 
+### Session
+
 Before we can use our page objects, we need to set up our *Session* object. Think of *Session* as a browser instance. To construct one, we need to pass an IDriverEnvironment. A driver environment is responsible for creating a web driver instance based on some context. That context is up to you. Here's an example.
 
 I would like to be able to run automations on my own machine, as well as on some remote grid. I'll create an environment implementation for each of these. *LocalEnvironment* generates a basic web driver for running local browser instances. *GridEnvironment* handles the creation of a remote driver. Now I can run my automations in either environment. Because *Session* takes an environment instead of an instance of *IWebDriver*, it is easy to set up parallelization where multiple sessions are running simultaniously.
+
+### Automations
 
 Now that our *Session* is set up and instantiated, we can run this automation:
 
