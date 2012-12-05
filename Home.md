@@ -415,7 +415,9 @@ Debug by printing information within automations. Call *DebugPrint* to print the
 
 ### Frames
 
-Frames are easy! They are just blocks. Other blocks can extend them, which causes the frame to be selected before the child block's constructor is even executed. Is the whole site content in a frame? Select the frame in your base block and forget about it.
+Frames are easy! They are just blocks. Other blocks can extend them, which causes the frame to be selected before the child block's constructor is even executed. Is the whole site content in a frame? Select the frame in your base block and forget about it. 
+
+After selecting a frame in the constructor in a frame block, don't forgot to set the the *Dom* element. Any old elements you had selected will be stale after switching frames. Throw in a `Dom = Session.Driver.FindElement(By.TagName("body"));` and you should be all set to continue nesting blocks.
 
 ### Alerts
 
