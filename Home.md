@@ -416,3 +416,25 @@ Debug by printing information within automations. Call *DebugPrint* to print the
 ### Frames
 
 Frames are easy! They are just blocks. Other blocks can extend them, which causes the frame to be selected before the child block's constructor is even executed. Is the whole site content in a frame? Select the frame in your base block and forget about it.
+
+### Alerts
+
+Ordinarily if an alert appears you will wind up with an error indicating that you were blocked by a modal dialog. Sometimes, however, you expect an alert to appear during your automation and you'd like to deal with it. Accompanying the *Click* method for clickable elements is the *ClickExpectingAlert* method. It will click the element and return you a block representing the alert.
+
+Say we have a link that deletes a user's profile. Clicking it brings up an alert prompting whether or not you are sure. Canceling stays on the profile page, and accepting goes to the home page. Here are some possible automations:
+
+```C#
+...
+.DeleteProfileLink.ClickExpectingAlert()
+.Accept<HomePage>()
+...
+```
+
+```C#
+...
+.DeleteProfileLink.ClickExpectingAlert()
+.Dismiss<ProfilePage>()
+...
+```
+
+Alerts can appear due to very convoluted conditions, so the allows the automator to specify in their automation when they expect them to appear, and what they expect to happen once they're handled.
