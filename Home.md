@@ -235,7 +235,7 @@ along with all the other selectors.
 
 Block Scope
 -----------
-Each block is associated with an HTML tag, element in the DOM. All selectors within the block search within the block by searching only within its corresponding tag. By default, the scope of a block is that of its parent class. To narrow the scope of the block, set the *Tag* property in the constructor of the block. For example, say the user search mechanism is on several different pages, but is always wrapped in a *div* with class "userSearch". We should create a block to represent it.
+Each block is associated with an HTML tag; an element in the DOM. All selectors within the block search within the block by searching only within its corresponding tag. By default, the scope of a block is that of its parent class. To narrow the scope of the block, set the *Tag* property in the constructor of the block. For example, say the user search mechanism is on several different pages, but is always wrapped in a *div* with class "userSearch". We should create a block to represent it.
 
 ```C#
 public class UserSearchBox : Block
@@ -269,7 +269,7 @@ public class BaseBlock : Block
 }
 ```
 
-This class will serve as the base for all of our blocks. We set the initial scope to be inside the body of the page here, but you can make it whatever you want. Notice we cannot use *GetElement*; *GetElement* searches within the current scope, which is not yet defined. Now we change our *UserSearchBox* class to extend the right block.
+This class will serve as the base for all of our blocks. We set the initial scope to be inside the body of the page here, but you can make it whatever you want. Notice we cannot use *GetElement*; *GetElement* searches within the current scope, which is not yet defined (we are currently defining it). Now we change our *UserSearchBox* class to extend the right block.
 
 ```C#
 public class UserSearchBox : BaseBlock
