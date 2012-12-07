@@ -235,14 +235,14 @@ along with all the other selectors.
 
 Block Scope
 -----------
-Each block is associated with an element in the DOM. All selectors within the block search within the block by searching only within its corresponding DOM element. By default, the scope of a block is that of its parent class. To narrow the scope of the block, set the *Dom* property in the constructor of the block. For example, say the user search mechanism is on several different pages, but is always wrapped in a *div* with class "userSearch". We should create a block to represent it.
+Each block is associated with an HTML tag, element in the DOM. All selectors within the block search within the block by searching only within its corresponding tag. By default, the scope of a block is that of its parent class. To narrow the scope of the block, set the *Tag* property in the constructor of the block. For example, say the user search mechanism is on several different pages, but is always wrapped in a *div* with class "userSearch". We should create a block to represent it.
 
 ```C#
 public class UserSearchBox : Block
 {
     public UserSearchBox(Session session) : base(session)
     {
-        Dom = GetElement(By.ClassName("userSearch"));
+        Tag = GetElement(By.ClassName("userSearch"));
     }
     
     public ITextField<UserSearchBox> UsernameField
@@ -257,14 +257,14 @@ public class UserSearchBox : Block
 }
 ```
 
-In the constructor, the scope is set to only search within the *div* in question. Because each constructor calls its base constructor first, scope narrowing cascades down from the base block. This raises the question, what is the default *Dom* selected from Block? *There actually isn't one*. There should only be one class that directly extends Block, which is to be used as your base block from then on. Lets create one.
+In the constructor, the scope is set to only search within the *div* in question. Because each constructor calls its base constructor first, scope narrowing cascades down from the base block. This raises the question, what is the default *Tag* selected from Block? *There actually isn't one*. There should only be one class that directly extends Block, which is to be used as your base block from then on. Lets create one.
 
 ```C#
 public class BaseBlock : Block
 {
     public BaseBlock(Session session) : base(session)
     {
-        Dom = Session.FindElement(By.TagName("body"));
+        Tag = Session.FindElement(By.TagName("body"));
     }
 }
 ```
@@ -276,7 +276,7 @@ public class UserSearchBox : BaseBlock
 {
     public UserSearchBox(Session session) : base(session)
     {
-        Dom = GetElement(By.ClassName("userSearch"));
+        Tag = GetElement(By.ClassName("userSearch"));
     }
     
     public ITextField<UserSearchBox> UsernameField
@@ -338,7 +338,7 @@ This block is different from any of the other blocks we've discussed thus far. T
 ```C#
 public class UserTableRow : SpecificBlock
 {
-    public UserTableRow(Session session, IWebElement dom) : base(session, dom)
+    public UserTableRow(Session session, IWebElement tag) : base(session, tag)
     {
     }
 
@@ -423,7 +423,7 @@ Debug by printing information within automations. Call *DebugPrint* to print the
 
 Frames are easy! They are just blocks. Other blocks can extend them, which causes the frame to be selected before the child block's constructor is even executed. Is the whole site content in a frame? Select the frame in your base block and forget about it. 
 
-After selecting a frame in the constructor in a frame block, don't forgot to set the the *Dom* element. Any old elements you had selected will be stale after switching frames. Throw in a `Dom = Session.Driver.FindElement(By.TagName("body"));` and you should be all set to continue nesting blocks.
+After selecting a frame in the constructor in a frame block, don't forgot to set the the *Tag* element. Any old elements you had selected will be stale after switching frames. Throw in a `Tag = Session.Driver.FindElement(By.TagName("body"));` and you should be all set to continue nesting blocks.
 
 ### Alerts
 
