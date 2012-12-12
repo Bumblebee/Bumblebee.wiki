@@ -445,4 +445,25 @@ Say we have a link that deletes a user's profile. Clicking it brings up an alert
 ...
 ```
 
-Alerts can sometimes appear due to very convoluted conditions. In these cases, it is best to set up your clickable item as an *IConditionalClickable*. In your automation, if you expect an alert to appear, you can call `Click<AlertDialog>()`.
+Alerts can sometimes appear due to very convoluted conditions. In your automation, if you expect an alert to appear, you can call `Click<AlertDialog>()`.
+
+### Storing temporary data
+
+Often during a test it is necessary to verify that two things match. For example, say you change the user's favorite color by randomly selecting a different option in their favorite color select box. Then you view the home page and you want to confirm that it lists their new favorite color. To do this, we need to store the text of the randomly selected option until it's time to verify it. For this we use the *Store* extension method. 
+
+Here's the code first:
+
+```C#
+string newFavoriteColor;
+string displayedFavoriteColor;
+
+Session.NavigateTo<HomePage>(url)
+    .UsernameField.EnterText("randylahey@sunnyvale.org")
+    .PasswordField.EnterText("password1234")
+    .LogInButton.Click<ProfilePage>()
+    .FavoriteColorSelectBox.Options.Random()
+    .Store(out favoriteColor, opt => opt.Text)
+    .Click()
+    .HomePageLink.Click()
+    
+```
