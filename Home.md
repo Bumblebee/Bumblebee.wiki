@@ -455,7 +455,6 @@ Here's the code first:
 
 ```C#
 string newFavoriteColor;
-string displayedFavoriteColor;
 
 Session.NavigateTo<HomePage>(url)
     .UsernameField.EnterText("randylahey@sunnyvale.org")
@@ -465,5 +464,13 @@ Session.NavigateTo<HomePage>(url)
     .Store(out favoriteColor, opt => opt.Text)
     .Click()
     .HomePageLink.Click()
-    
+    .FavoriteColorText.VerifyContent(newFavoriteColor);
 ```
+
+First we create a variable in which to store our temporary data, *newFavoriteColor*. When we select our random option, before we click it, we can call *Store* to store information about it. Store takes our variable as an out parameter, which allows the extension method to assign to it. The second parameter is a function acting on the calling object, which in this case is the random option. We return the option's text for storage into the variable. 
+
+On the home page, the *FavoriteColorText* property refers to some dynamic text on the home page. When text is useful for testing, but not interactive, we can use the *ICopy* interface, as done here. *ICopy* comes with the *VerifyContent* method that takes a string to verify against. We give it our variable and we're all set.
+
+Something worth noting is the subtle difference between *VerifyContent* and *VerifyText*. The difference is the return type. *VerifyContent* is a method of *ICopy*, and returns whatever block is specified in the declaring property (generally the parent block). *VerifyText*, however, is an extension method for anything implementing *IHasText* (it has a *Text* property). It returns scope to where it was before the call. This allows for inline text verifications without modifying the flow of the automation. 
+
+If you need to compare two stored values, use *VerifyEquality* or *VerifyInequality* which take any two objects.
