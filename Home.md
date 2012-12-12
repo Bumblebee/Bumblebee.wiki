@@ -56,6 +56,9 @@ public IConditionalClickable LogInButton { ... }
 
 Notice there is no generic type parameter; we don't know where it will go so we cannot specify ahead of time.
 
+
+If there's a link on a page that leads to the same block 99% of the time, but leads somewhere else in rare cases (for example an error popup or a log in page for privileged links), you should still return an *Clickable* leading to the most common return case. In your test case you can still override the default return type by specifying a generic parameter.
+
 ### The Implementation
 
 To implement the property, we must return a concrete type. For most cases, each interface's corresponding implementation should suffice (Use *Clickable* for *IClickable*). We diverge from this pattern when a site contains custom UI elements (like jQuery select boxes and such). If the element on the page fits the interface, but is implemented differently, make a custom implementation and use that.
