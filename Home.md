@@ -448,7 +448,7 @@ Say we have a link that deletes a user's profile. Clicking it brings up an alert
 ...
 ```
 
-Alerts can sometimes appear due to very convoluted conditions. In your automation, if you expect an alert to appear, you can call `Click<AlertDialog>()`. *AlertDialog* is Bumblebee's *IAlertDialog* implementation representing popup alerts. If your site uses custom alerts, like lightboxes, make a block that implements *IAlertDialog* and use that.
+Alerts can sometimes appear due to very convoluted conditions. In your automation, if you expect an alert to appear, you can call `Click<AlertDialog>()`. *AlertDialog* is Bumblebee's *IAlertDialog* implementation representing popup alerts. If your site uses custom alerts, like lightboxes, make a block that implements *IAlertDialog* and use that instead.
 
 ### Storing temporary data
 
