@@ -394,6 +394,10 @@ Conveniences
 
 Call *Pause(int seconds)* at any point in your automation and execution will pause. Scope will be returned exactly where it was.
 
+### Hover
+
+To hover over any element, call *Hover(int seconds)* to hover the mouse over that element for the specified number of seconds. Like when pausing, scope will be returned to exactly where it was.
+
 ### Get the Current Block
 
 To continue an automation without continuing one long expression, use *Session.CurrentBlock* and pass the type of the page you're on. This is especially useful when setting up test cases. A suite of tests might start out the same; they go to the site and log in. Then the individual test cases can pick up from there with `Session.CurrentBlock<LoggedInPage>...`.
