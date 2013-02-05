@@ -266,7 +266,7 @@ public class BaseBlock : Block
 {
     public BaseBlock(Session session) : base(session)
     {
-        Tag = Session.FindElement(By.TagName("body"));
+        Tag = Session.GetElement(By.TagName("body"));
     }
 }
 ```
@@ -430,7 +430,7 @@ Debug by printing information within automations. Call *DebugPrint* to print the
 
 Frames are easy! They are just blocks. Other blocks can extend them, which causes the frame to be selected before the child block's constructor is even executed. Is the whole site content in a frame? Select the frame in your base block and forget about it. 
 
-After selecting a frame in the constructor in a frame block, don't forgot to set the the *Tag* element. Any old elements you had selected will be stale after switching frames. Throw in a `Tag = Session.Driver.FindElement(By.TagName("body"));` and you should be all set to continue nesting blocks.
+After selecting a frame in the constructor in a frame block, don't forgot to set the the *Tag* element. Any old elements you had selected will be stale after switching frames. Throw in a `Tag = Session.Driver.GetElement(By.TagName("body"));` and you should be all set to continue nesting blocks.
 
 ### Alerts
 
