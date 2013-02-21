@@ -468,7 +468,7 @@ Session.NavigateTo<HomePage>(url)
     .PasswordField.EnterText("password1234")
     .LogInButton.Click<ProfilePage>()
     .FavoriteColorSelectBox.Options.Random()
-    .Store(out favoriteColor, opt => opt.Text)
+    .Store(out newFavoriteColor, opt => opt.Text)
     .Click()
     .HomePageLink.Click()
     .FavoriteColorText.VerifyText(newFavoriteColor);
