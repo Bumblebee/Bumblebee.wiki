@@ -14,7 +14,7 @@ Blocks
 
 A block is an area on a web page. This could be an entire page, or a subset, like a tab menu, or a sidebar. Each block is represented by a class that extends *Block*. Blocks can contain child elements or child blocks. Each child is represented by a property in the parent block's class. Say we have some home page *HomePage*.
 
-```C#
+```c#
 public class HomePage : BaseBlock
 {
     public HomePage(Session session) : base(session)
@@ -38,19 +38,19 @@ Each element on a page gets represented by a property. The most important part o
 
 The generic type parameter of the return type is where the scope returns to after the element is interacted with. For elements that generally do not change the page, the generic type is typically the type of the parent block (the block of which the element is a property). Suppose there is a select box on our home page for the user to choose their favorite color. We define the property like this:
 
-```C#
+```c#
 public ISelectBox<HomePage> FavoriteColorSelectBox { ... }
 ```
 
 For elements that generally do change the state of the page, the type parameter is the type of the block that is led to. For example, say we have a link to an about page *AboutPage*.
 
-```C#
+```c#
 public IClickable<AboutPage> AboutLink { ... }
 ```
 
 Sometimes, however, performing an action could lead to several different places on the site. For example, say we have a "Log In" button. Clicking this button could lead to the profile page *ProfilePage* or stay on the home page with an invalid login message. For elements like this there is no default block where we end up, so we'd like the user to specify where they think it should end up in the context of the automation. To do so, we just leave off the generic type parameter:
 
-```C#
+```c#
 public IClickable LogInButton { ... }
 ```
 
@@ -66,7 +66,7 @@ Element implementations take two parameters. The first is the parent block of th
 
 Here are the properties above implemented fully:
 
-```C#
+```c#
 public ISelectBox<HomePage> FavoriteColorSelectBox
 {
     get { return new SelectBox<HomePage>(this, By.Id("favoriteColor")); }
@@ -85,7 +85,7 @@ public IClickable LogInButton
 
 and in the context of our *HomePage* class with some login elements added:
 
-```C#
+```c#
 public class HomePage : Page
 {
     public HomePage(Session session) : base(session)
@@ -134,7 +134,7 @@ I would like to be able to run automations on my own machine, as well as on some
 
 Now that our *Session* is set up and instantiated, we can run this automation:
 
-```C#
+```c#
 Session.NavigateTo<HomePage>(url)
     .FavoriteColorSelectBox.Options.Random().Click()
     .AboutLink.Click();
@@ -142,14 +142,14 @@ Session.NavigateTo<HomePage>(url)
 
 or these:
 
-```C#
+```c#
 Session.NavigateTo<HomePage>(url)
     .UsernameField.EnterText("randylahey@sunnyvale.org")
     .PasswordField.EnterText("password1234")
     .LogInButton.Click<ProfilePage>();
 ```
 
-```C#
+```c#
 Session.NavigateTo<HomePage>(url)
     .UsernameField.EnterText("invalid")
     .PasswordField.EnterText("invalid")
@@ -168,47 +168,47 @@ Using Linq
 
 The *Options* property in the first example above returns an *IEnumerable* of options. This allows the automator to decide which option to act on however they like. Using linq we get many methods for free. Here are some examples of valid selections:
 
-```C#
+```c#
 Options.First().Click();
 ```
 Clicks the first option.
 
-```C#
+```c#
 Options.Last().Click();
 ```
 Clicks the last option.
 
-```C#
+```c#
 Options.ElementAt(3).Click();
 ```
 Clicks the fourth option.
 
-```C#
+```c#
 Options.WithText("Green").Single().Click();
 ```
 Clicks the option with text "Green". Throws an exception if there aren't any or if there are more than one.
 
-```C#
+```c#
 Options.WithText("Green").First().Click();
 ```
 Clicks the *first* option with text "Green". Throws an exception if there aren't any, but not if there are multiple.
 
-```C#
+```c#
 Options.Skip(1).Random().Click();
 ```
 Clicks any but the first option at random.
 
-```C#
+```c#
 Options.Reverse().Skip(1).Random().Click();
 ```
 Clicks any but the last option at random.
 
-```C#
+```c#
 Options.Where(opt => opt.Text.EndsWith("e")).First().Click();
 ```
 Clicks the first options whose text ends with "e".
 
-```C#
+```c#
 Options.Unselected().Random().Click();
 ```
 Click a random option excluding the one already selected.
@@ -217,7 +217,7 @@ Note that *Random*, *WithText*, and *Unselected* are not part of linq, but come 
 
 We can use this pattern whenever we have a collection of similar elements. Suppose we have a user search page on our site. The search results come back as a list of user profile links. We can easily model all of these links with a single property:
 
-```C#
+```c#
 public IEnumerable<IClickable<ProfilePage>> ProfileLinks
 {
     get
@@ -229,7 +229,7 @@ public IEnumerable<IClickable<ProfilePage>> ProfileLinks
 
 Now in our automations we can type
 
-```C#
+```c#
 ProfileLinks.First().Click();
 ```
 
@@ -239,7 +239,7 @@ Block Scope
 -----------
 Each block is associated with an HTML tag (an element in the DOM). All selectors within the block search within the block by searching only within its corresponding tag. By default, the scope of a block is that of its parent class. To narrow the scope of the block, set the *Tag* property in the constructor of the block. For example, say the user search mechanism is on several different pages, but is always wrapped in a *div* with class "userSearch". We should create a block to represent it.
 
-```C#
+```c#
 public class UserSearchBox : Block
 {
     public UserSearchBox(Session session) : base(session)
@@ -261,7 +261,7 @@ public class UserSearchBox : Block
 
 In the constructor, the scope is set to only search within the *div* in question. Because each constructor calls its base constructor first, scope narrowing cascades down from the base block. This raises the question, what is the default *Tag* selected from Block? *There actually isn't one*. There should only be one class that directly extends Block, which is to be used as your base block from then on. Lets create one.
 
-```C#
+```c#
 public class BaseBlock : Block
 {
     public BaseBlock(Session session) : base(session)
@@ -273,7 +273,7 @@ public class BaseBlock : Block
 
 This class will serve as the base for all of our blocks. We set the initial scope to be inside the body of the page here, but you can make it whatever you want. Notice we cannot use *GetElement*; *GetElement* searches within the current scope, which is not yet defined (we are currently defining it). Now we change our *UserSearchBox* class to extend the right block.
 
-```C#
+```c#
 public class UserSearchBox : BaseBlock
 {
     public UserSearchBox(Session session) : base(session)
@@ -297,7 +297,7 @@ The *GetElement* call in the constructor searches within the current scope, whic
 
 Suppose there is a user search box on the home page. We can add one like so:
 
-```C#
+```c#
 public class HomePage : BaseBlock
 {
     public HomePage(Session session) : base(session)
@@ -315,7 +315,7 @@ public class HomePage : BaseBlock
 
 After we add the ProfileLinks property to a block called *UserSearchResultsBox*, we can do this:
 
-```C#
+```c#
 Session.NavigateTo<HomePage>(url)
     .UserSearchBox
     .UsernameField.EnterText("Corey Trevor")
@@ -337,7 +337,7 @@ We would like to be able to interact with any of these elements from our automat
 
 This block is different from any of the other blocks we've discussed thus far. There can be multiple instances on a page, so to distinguish we must pass it the web element we're talking about. For this type of block we use *SpecificBlock*.
 
-```C#
+```c#
 public class UserTableRow : SpecificBlock
 {
     public UserTableRow(Session session, IWebElement tag) : base(session, tag)
@@ -363,7 +363,7 @@ public class UserTableRow : SpecificBlock
 
 Now we can set up the list of blocks.
 
-```C#
+```c#
 public IEnumerable<UserTableRow> UserTableRows
 {
     get 
@@ -376,7 +376,7 @@ public IEnumerable<UserTableRow> UserTableRows
 
 Lets say for simplicity that this table is on the home page. Now we can write a test case like this:
 
-```C#
+```c#
 Session.NavigateTo<HomePage>(url)
     .UserTableRows.First()
     .ActiveCheckbox.Check()
@@ -406,7 +406,7 @@ To continue an automation without continuing one long expression, use *Session.C
 
 Perform verifications from within your automation expression. Scope returns to where it was before the call. There are specific verification methods for verifying the presence or absence of an element, verifying the text of an element, and verifying the selected/unselected status of an option. For a greater degree of flexibility, you can call *Verify* at any point in your test case, and give a predicate to verify in the form of a lambda expression. The parameter of the lambda expression is the calling object. The example below verifies that a select box has five options and then clicks the last.
 
-```C#
+```c#
 ...
 .SomeSelectBox.Options
 .Verify(opts => opts.Count() == 5)
@@ -418,7 +418,7 @@ Perform verifications from within your automation expression. Scope returns to w
 
 Debug by printing information within automations. Call *DebugPrint* to print the current object, or pass a function to operate on the object first. The example below clicks the last option of a select box, but first prints the first option's text.
 
-```C#
+```c#
 ...
 .SomeSelectBox.Options
 .DebugPrint(opts => opts.First().Text)
@@ -438,14 +438,14 @@ Ordinarily if an alert appears you will wind up with an error indicating that yo
 
 Say we have a link that deletes a user's profile. Clicking it brings up an alert prompting whether or not you are sure. Canceling stays on the profile page, and accepting goes to the home page. We should set up the link as an `IClickable<IAlertDialog>`. Here are some possible automations:
 
-```C#
+```c#
 ...
 .DeleteProfileLink.Click()
 .Accept<HomePage>()
 ...
 ```
 
-```C#
+```c#
 ...
 .DeleteProfileLink.Click()
 .Dismiss<ProfilePage>()
@@ -460,7 +460,7 @@ Often during a test it is necessary to verify that two things match. For example
 
 Here's the code first:
 
-```C#
+```c#
 string newFavoriteColor;
 
 Session.NavigateTo<HomePage>(url)
