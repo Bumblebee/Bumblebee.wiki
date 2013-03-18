@@ -414,6 +414,17 @@ Perform verifications from within your automation expression. Scope returns to w
 ...
 ```
 
+### Drag and Drop
+
+Selenium supports dragging elements onto other elements, as well as dragging elements by a certain offset. Lets say we have a web page which has a visual calendar in which appointments can be dragged from one time to another. Lets say the page object, `AppointmentCalendarPage`, has properties `Appointments` and `TimeSlots`, which each return `IEnumerable<IClickable<AppointmentCalendarPage>>` so that the appointments and time slots can be filtered through using LINQ. The following automation drags the first appointment into the last time slot, and then drags the last appointment up 50 pixels. The second drag anticipates an alert dialog.
+
+```c#
+...
+.AppointmentCalendarPage
+.Drag(acp => acp.Appointments.First()).AndDrop(acp => acp.TimeSlots.Last())
+.Drag(acp => acp.Appointments.Last()).AndDrop<AlertDialog>(0, -50);
+```
+
 ### Debug printing
 
 Debug by printing information within automations. Call *DebugPrint* to print the current object, or pass a function to operate on the object first. The example below clicks the last option of a select box, but first prints the first option's text.
