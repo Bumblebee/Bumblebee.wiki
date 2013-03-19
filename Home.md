@@ -414,7 +414,7 @@ Perform verifications from within your automation expression. Scope returns to w
 ...
 ```
 
-[More information about verifications](https://github.com/patrickherrmann/Bumblebee/wiki/Verification)
+[More information about verification](https://github.com/patrickherrmann/Bumblebee/wiki/Verification)
 
 ### Drag and Drop
 
