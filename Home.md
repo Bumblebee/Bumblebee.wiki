@@ -41,6 +41,8 @@ public class HomePage : BaseBlock
 
 BaseBlock here is a base type that is not provided by Bumblebee, but extends Block. It is the base block for this project. See the section on [block scope](https://github.com/patrickherrmann/Bumblebee/wiki/#block-scope) for an explanation.
 
+[Top](https://github.com/patrickherrmann/Bumblebee/wiki)
+
 Elements
 --------
 
@@ -135,6 +137,8 @@ public class HomePage : Page
 
 Great! Now what does this buy us?
 
+[Top](https://github.com/patrickherrmann/Bumblebee/wiki)
+
 Using Page Objects
 ------------------
 
@@ -176,6 +180,8 @@ The testcases are fairly readable, even if how they work is dubious. Notice that
 As you can see, I usually put each subject and action on its own line, for readability. Entering a dot at the beginning of a line will trigger Intellisense to show you the properties available in the current block. If we were to continue the first test case, the next line would present properties of the *AboutPage* class, since that's what was returned by `.AboutLink.Click()`.
 
 The selection of the random option from the first example deserves some discussion.
+
+[Top](https://github.com/patrickherrmann/Bumblebee/wiki)
 
 Using Linq
 ----------
@@ -248,6 +254,8 @@ ProfileLinks.First().Click();
 ```
 
 along with all the other selectors.
+
+[Top](https://github.com/patrickherrmann/Bumblebee/wiki)
 
 Block Scope
 -----------
@@ -337,6 +345,8 @@ Session.NavigateTo<HomePage>(url)
     .ProfileLinks.First().Click();
 ```
 
+[Top](https://github.com/patrickherrmann/Bumblebee/wiki)
+
 Specific Blocks
 ---------------
 
@@ -401,6 +411,8 @@ Session.NavigateTo<HomePage>(url)
 This gives the automation script the power to interact with anything on the page, using very little code.
 
 Because specific blocks require an element to clarify which block you're talking about, specific blocks cannot be the target of elements (you should never write `IClickable<UserTableRow>` because it wouldn't know which row to give you or how). The exception is from inside the specific block itself (inside *UserTableRow* we have `ISelectBox<UserTableRow>`), in which case Bumblebee understands that the only element you could logically be referring to is the parent one (itself).
+
+[Top](https://github.com/patrickherrmann/Bumblebee/wiki)
 
 Conveniences
 ------------
