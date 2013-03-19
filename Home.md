@@ -335,7 +335,7 @@ Suppose our webpage has a table. Each row of the table represents some user, and
 
 We would like to be able to interact with any of these elements from our automation.
 
-This block is different from any of the other blocks we've discussed thus far. There can be multiple instances on a page, so to distinguish we must pass it the web element we're talking about. For this type of block we use *SpecificBlock*.
+This block is different from any of the other blocks we've discussed thus far. There can be multiple instances on a page, so to distinguish we must pass it the web element we're talking about. For this type of block we use *SpecificBlock*. If I were to ask you for an instance of a block, and you had to ask "which one?", then that block should be modeled by a *SpecificBlock*.
 
 ```c#
 public class UserTableRow : SpecificBlock
