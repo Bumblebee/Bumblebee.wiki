@@ -32,3 +32,43 @@ s
 ```
 
 Adding these strings makes it easy to read through the verifications, and adds a level of self-documentation. In addition, when a verification fails, the failure message will be representative of what happened. Instead of "Unable to verify custom verification", you will get a much more helpful error message, "Unable to verify that the length is 3".
+
+### Verifying the Presence or Absence of Elements
+
+There are some additional verification extension methods that handle more specific situations. Say we wanted to make sure that an error message has appeared on the site, with an ID of "errorMessage". We can do so with the following method:
+
+```c#
+...
+.VerifyPresenceOf("an error message", By.Id("errorMessage"));
+```
+
+Like with `Verify`, we can add a string as the first argument to describe in English what we are verifying. Similarly we could make sure that there is no such error message:
+
+```c#
+...
+.VerifyAbsenceOf("an error message", By.Id("errorMessage"));
+```
+
+### Convenience Verifications
+
+Bumblebee comes with some convenience verification methods that only work on some types. For example, here are some verifications that can only be performed on things with text, that is, elements that implement the `IHasText` interface.
+
+```c#
+.SomeTextField
+.VerifyText("Verify this text matches exactly")
+.VerifyTextContains("Verify the element's text contains this text")
+.VerifyTextMismatch("Verify the element's text does not match this text")
+...
+```
+
+These are merely convenience methods. For example, the examples above could more verbosely be written like this:
+
+```c#
+.SomeTextField
+.Verify(hasText => hasText.Text == "Verify this text matches exactly")
+.Verify(hasText => hasText.Text.Contains("Verify the element's text contains this text"))
+.Verify(hasText => hasText.Text != "Verify the element's text does not match this text")
+...
+```
+
+When more specific verifications are required, you can also fall back to using lambda expressions. If you find yourself using very similar lambda expressions frequently, it would be a good idea to make your own verification method. Look at the Bumblebee source in Extensions/Verification.cs for examples.
