@@ -21,7 +21,7 @@ Bumblebee standardizes the design of page objects and makes the automation scrip
 
 The basic idea behind Bumblebee is to break each page down into blocks and elements. Use the classes provided by Bumblebee to model your site into page objects. Consume page objects by writing your automation code. If page objects are well designed, writing the automation code should take no effort at all.
 
-[Top](#)
+[Top](https://github.com/patrickherrmann/Bumblebee/wiki)
 
 Blocks
 ------
