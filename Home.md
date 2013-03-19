@@ -491,3 +491,11 @@ First we create a variable in which to store our temporary data, *newFavoriteCol
 On the home page, the *FavoriteColorText* property refers to some dynamic text on the home page. When text is useful for testing, but not interactive, we can use the *ICopy* interface, as done here. We call *VerifyText* on our copy and pass it our variable.
 
 If you need to compare two stored values, use *VerifyEquality* or *VerifyInequality* which take any two objects.
+
+### Playing Sound
+
+This last one started off as a joke, but the more I thought about the better the idea seemed. If you've written many automated tests before, you'll understand the following situation. 
+
+You run an automation with the goal of observing or debugging a certain procedure. You wait twenty or thirty seconds while the test case is doing its thing. You space out for not five seconds. You look back at the screen and the test is over; you missed the part you actually wanted to see. You rerun the test and repeat the whole process again, getting more and more frustrated with yourself.
+
+Bumblebee's "solution" is rather ridiculous: play a "dinging" sound right before the part you care about. When debugging, place `PlaySound()` right before the interesting part of your test and Bumblebee will play a system sound. You can optionally pass it a number of seconds to pause, to give you time to switch to the window or what have you.
