@@ -20,4 +20,15 @@ public bool LengthIsThree(string x)
 
 `Verify` takes whatever object called it and passes it into your function. After performing the verification, it returns the object that called it. This is what allows you to chain verifications together.
 
+### Adding Readability
 
+To make our test cases more readable, we can add a string argument describing what we are verifying, like so:
+
+```c#
+var s = "foo";
+s
+.Verify("that the length is 3", x => x.Length == 3)
+.Verify("that the string ends with 'o'", x => x.EndsWith("o"));
+```
+
+Adding these strings makes it easy to read through the verifications, and adds a level of self-documentation. In addition, when a verification fails, the failure message
