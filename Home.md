@@ -380,7 +380,7 @@ Lets say for simplicity that this table is on the home page. Now we can write a 
 Session.NavigateTo<HomePage>(url)
     .UserTableRows.First()
     .ActiveCheckbox.Check()
-    .FavoriteColorSelectBox.Options.Random.Click()
+    .FavoriteColorSelectBox.Options.Random().Click()
     .ProfileLink.Click();
 ```
 
