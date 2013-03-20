@@ -466,6 +466,16 @@ Debug by printing information within automations. Call *DebugPrint* to print the
 ...
 ```
 
+If your lambda returns an `IEnumerable` of some kind, `DebugPrint` will print each value. For example, you can instead print all of the select box options like so:
+
+```c#
+...
+.SomeSelectBox.Options
+.DebugPrint(opts => opts.Select(opt => opt.Text))
+.Last().Click()
+...
+```
+
 ### Frames
 
 Frames are easy! They are just blocks. Other blocks can extend them, which causes the frame to be selected before the child block's constructor is even executed. Is the whole site content in a frame? Select the frame in your base block and forget about it. 
