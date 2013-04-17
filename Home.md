@@ -288,7 +288,7 @@ public class BaseBlock : Block
 {
     public BaseBlock(Session session) : base(session)
     {
-        Tag = Session.GetElement(By.TagName("body"));
+        Tag = Session.Driver.GetElement(By.TagName("body"));
     }
 }
 ```
