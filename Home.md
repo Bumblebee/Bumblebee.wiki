@@ -540,6 +540,3 @@ You run an automation with the goal of observing or debugging a certain procedur
 
 Bumblebee's "solution" is rather ridiculous: play a "dinging" sound right before the part you care about. When debugging, place `PlaySound()` right before the interesting part of your test and Bumblebee will play a system sound. You can optionally pass it a number of seconds to pause, to give you time to switch to the window or what have you.
 
-### Internal Login Access
-
-Occasionally we need to test features that are specific to a MINDBODY staff login. Rather than require the test runner to insert their Admin credentials before running those tests, we now have a generic user account that we can use. **Username:** autobottech **Password:** autort1234
