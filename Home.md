@@ -523,12 +523,12 @@ Session.NavigateTo<HomePage>(url)
     .Store(out newFavoriteColor, opt => opt.Text)
     .Click()
     .HomePageLink.Click()
-    .FavoriteColorText.VerifyText(newFavoriteColor);
+    .Verify("the text has updated", page => page.FavoriteColor == newFavoriteColor);
 ```
 
 First we create a variable in which to store our temporary data, *newFavoriteColor*. When we select our random option, before we click it, we can call *Store* to store information about it. Store takes our variable as an out parameter, which allows the extension method to assign to it. The second parameter is a function acting on the calling object, which in this case is the random option. We return the option's text for storage into the variable. 
 
-On the home page, the *FavoriteColorText* property refers to some dynamic text on the home page. When text is useful for testing, but not interactive, we can use the *ICopy* interface, as done here. We call *VerifyText* on our copy and pass it our variable.
+On the home page, the *FavoriteColor* property refers to some text on the home page. To add a property like this to a block, make a string property with a getter that finds the text on the page and returns it.
 
 If you need to compare two stored values, use *VerifyEquality* or *VerifyInequality* which take any two objects.
 
