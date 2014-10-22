@@ -34,7 +34,7 @@ public class HomePage : BaseBlock
     public HomePage(Session session) : base(session)
     {
     }
-    
+
     // Properties go here
 }
 ```
@@ -48,7 +48,7 @@ Elements
 
 An element is a user interface item. Examples include links, buttons, checkboxes, select boxes, etc. Each type of element is represented by an interface. For example IClickable represents both buttons and links (with a single method, "Click").
 
-Each element on a page gets represented by a property. The most important part of the property is the return type. The type returned should be the interface of the element, for example *ISelectBox*. This is how the user (the person writing the automation test case) can interact with the element. 
+Each element on a page gets represented by a property. The most important part of the property is the return type. The type returned should be the interface of the element, for example *ISelectBox*. This is how the user (the person writing the automation test case) can interact with the element.
 
 ### The Interface
 
@@ -107,7 +107,7 @@ public class HomePage : Page
     public HomePage(Session session) : base(session)
     {
     }
-    
+
     public ISelectBox<HomePage> FavoriteColorSelectBox
     {
         get { return new SelectBox<HomePage>(this, By.Id("favoriteColor")); }
@@ -122,12 +122,12 @@ public class HomePage : Page
     {
         get { return new Clickable(this, By.Id("logInButton")); }
     }
-    
+
     public ITextField<HomePage> UsernameField
     {
         get { return new TextField<HomePage>(this, By.Id("usernameField")); }
     }
-    
+
     public ITextField<HomePage> PasswordField
     {
         get { return new TextField<HomePage>(this, By.Id("passwordField")); }
@@ -268,12 +268,12 @@ public class UserSearchBox : Block
     {
         Tag = GetElement(By.ClassName("userSearch"));
     }
-    
+
     public ITextField<UserSearchBox> UsernameField
     {
         get { return new TextField<UserSearchBox>(this, By.Id("userSearchField")); }
     }
-    
+
     public IClickable<UserSearchResultsBox> SearchButton
     {
         get { return new Clickable<UserSearchResultsBox>(this, By.Id("userSearchButton")); }
@@ -302,12 +302,12 @@ public class UserSearchBox : BaseBlock
     {
         Tag = GetElement(By.ClassName("userSearch"));
     }
-    
+
     public ITextField<UserSearchBox> UsernameField
     {
         get { return new TextField<UserSearchBox>(this, By.Id("userSearchField")); }
     }
-    
+
     public IClickable<UserSearchResultsBox> SearchButton
     {
         get { return new Clickable<UserSearchResultsBox>(this, By.Id("userSearchButton")); }
@@ -325,12 +325,12 @@ public class HomePage : BaseBlock
     public HomePage(Session session) : base(session)
     {
     }
-    
+
     public UserSearchBox UserSearchBox
     {
         get { return new UserSearchBox(Session); }
     }
-    
+
     ...
 }
 ```
@@ -372,7 +372,7 @@ public class UserTableRow : SpecificBlock
     {
         get { return new Clickable<ProfilePage>(this, By.ClassName("profileLink")); }
     }
-    
+
     public ICheckbox<UserTableRow> ActiveCheckbox
     {
         get { return new Checkbox<UserTableRow>(this, By.ClassName("activeCheckbox")); }
@@ -390,7 +390,7 @@ Now we can set up the list of blocks.
 ```c#
 public IEnumerable<UserTableRow> UserTableRows
 {
-    get 
+    get
     {
         return GetElements(By.CssSelector(".userTable tr"))
             .Select(tr => new UserTableRow(Session, tr));
@@ -432,7 +432,9 @@ Similarly, if you want to switch focus to a different block you can do it inline
 
 ### Verification
 
-Perform verifications from within your automation expression. Scope returns to where it was before the call. There are specific verification methods for verifying the presence or absence of an element, verifying the text of an element, and verifying the selected/unselected status of an option. For a greater degree of flexibility, you can call *Verify* at any point in your test case, and give a predicate to verify in the form of a lambda expression. The parameter of the lambda expression is the calling object. The example below verifies that a select box has five options and then clicks the last.
+Perform verifications from within your automation expression. Scope returns to where it was before the call. There are specific verification methods for verifying the presence or absence of an element, verifying the text of an element, and verifying the selected/unselected status of an option. For a greater degree of flexibility, you can call *Verify* at any point in your test case, and give a predicate to verify in the form of a lambda expression. The parameter of the lambda expression is the calling object.
+
+The example below verifies that a select box has five options and then clicks the last.
 
 ```c#
 ...
@@ -480,13 +482,13 @@ If your lambda returns an `IEnumerable` of some kind, `DebugPrint` will print ea
 
 ### Frames
 
-Frames are easy! They are just blocks. Other blocks can extend them, which causes the frame to be selected before the child block's constructor is even executed. Is the whole site content in a frame? Select the frame in your base block and forget about it. 
+Frames are easy! They are just blocks. Other blocks can extend them, which causes the frame to be selected before the child block's constructor is even executed. Is the whole site content in a frame? Select the frame in your base block and forget about it.
 
 After selecting a frame in the constructor in a frame block, don't forgot to set the the *Tag* element. Any old elements you had selected will be stale after switching frames. Throw in a `Tag = Session.Driver.GetElement(By.TagName("body"));` and you should be all set to continue nesting blocks.
 
 ### Alerts
 
-Ordinarily if an alert appears you will wind up with an error indicating that you were blocked by a modal dialog. Sometimes, however, you expect an alert to appear during your automation and you'd like to deal with it. For these situations there is a block that represents alerts. 
+Ordinarily if an alert appears you will wind up with an error indicating that you were blocked by a modal dialog. Sometimes, however, you expect an alert to appear during your automation and you'd like to deal with it. For these situations there is a block that represents alerts.
 
 Say we have a link that deletes a user's profile. Clicking it brings up an alert prompting whether or not you are sure. Canceling stays on the profile page, and accepting goes to the home page. We should set up the link as an `IClickable<IAlertDialog>`. Here are some possible automations:
 
@@ -508,7 +510,7 @@ Alerts can sometimes appear due to very convoluted conditions. In your automatio
 
 ### Storing temporary data
 
-Often during a test it is necessary to verify that two things match. For example, say you change the user's favorite color by randomly selecting a different option in their favorite color select box. Then you view the home page and you want to confirm that it lists their new favorite color. To do this, we need to store the text of the randomly selected option until it's time to verify it. For this we use the *Store* extension method. 
+Often during a test it is necessary to verify that two things match. For example, say you change the user's favorite color by randomly selecting a different option in their favorite color select box. Then you view the home page and you want to confirm that it lists their new favorite color. To do this, we need to store the text of the randomly selected option until it's time to verify it. For this we use the *Store* extension method.
 
 Here's the code first:
 
@@ -526,7 +528,7 @@ Session.NavigateTo<HomePage>(url)
     .Verify("the text has updated", page => page.FavoriteColor == newFavoriteColor);
 ```
 
-First we create a variable in which to store our temporary data, *newFavoriteColor*. When we select our random option, before we click it, we can call *Store* to store information about it. Store takes our variable as an out parameter, which allows the extension method to assign to it. The second parameter is a function acting on the calling object, which in this case is the random option. We return the option's text for storage into the variable. 
+First we create a variable in which to store our temporary data, *newFavoriteColor*. When we select our random option, before we click it, we can call *Store* to store information about it. Store takes our variable as an out parameter, which allows the extension method to assign to it. The second parameter is a function acting on the calling object, which in this case is the random option. We return the option's text for storage into the variable.
 
 On the home page, the *FavoriteColor* property refers to some text on the home page. To add a property like this to a block, make a string property with a getter that finds the text on the page and returns it.
 
@@ -534,9 +536,8 @@ If you need to compare two stored values, use *VerifyEquality* or *VerifyInequal
 
 ### Playing Sound
 
-This last one started off as a joke, but the more I thought about the better the idea seemed. If you've written many automated tests before, you'll understand the following situation. 
+This last one started off as a joke, but the more I thought about the better the idea seemed. If you've written many automated tests before, you'll understand the following situation.
 
 You run an automation with the goal of observing or debugging a certain procedure. You wait twenty or thirty seconds while the test case is doing its thing. You space out for not five seconds. You look back at the screen and the test is over; you missed the part you actually wanted to see. You rerun the test and repeat the whole process again, getting more and more frustrated with yourself.
 
 Bumblebee's "solution" is rather ridiculous: play a "dinging" sound right before the part you care about. When debugging, place `PlaySound()` right before the interesting part of your test and Bumblebee will play a system sound. You can optionally pass it a number of seconds to pause, to give you time to switch to the window or what have you.
-

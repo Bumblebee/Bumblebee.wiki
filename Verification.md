@@ -33,6 +33,15 @@ s
 
 Adding these strings makes it easy to read through the verifications, and adds a level of self-documentation. In addition, when a verification fails, the failure message will be representative of what happened. Instead of "Unable to verify custom verification", you will get a much more helpful error message, "Unable to verify that the length is 3".
 
+Another way to add readability to your verifications is to leverage your own preferred assertion library.  The `VerifyThat` method takes whatever object called it and passes it into your assertion action.  Below is an example using assertions from the [NUnit](http://nunit.org) and [FluentAssertions](https://github.com/dennisdoomen/fluentassertions/wiki) libraries.
+
+```c#
+var s = "foo";
+s
+.VerifyThat(x => Assert.IsTrue(x.StartsWith("f"))
+.VerifyThat(x => x.Should().Contain("o"));
+```
+
 ### Verifying the Presence or Absence of Elements
 
 There are some additional verification extension methods that handle more specific situations. Say we wanted to make sure that an error message has appeared on the site, with an ID of "errorMessage". We can do so with the following method:
