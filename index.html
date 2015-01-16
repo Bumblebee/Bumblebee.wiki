@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>undefined</title>
+    
+    <link rel="stylesheet" type="text/css" href="//documentup.com/stylesheets/screen.css">
+    
+    
+
+    
+
+    <!-- Typekit -->
+    
+      <script type="text/javascript">
+        (function() {
+          var config = {
+            kitId: 'hjp0pft',
+            scriptTimeout: 3000
+          };
+          var h=document.getElementsByTagName("html")[0];h.className+=" wf-loading";var t=setTimeout(function(){h.className=h.className.replace(/( |^)wf-loading( |$)/g,"");h.className+=" wf-inactive"},config.scriptTimeout);var tk=document.createElement("script");tk.src='//use.typekit.net/'+config.kitId+'.js';tk.type="text/javascript";tk.async="true";tk.onload=tk.onreadystatechange=function(){var a=this.readyState;if(a&&a!="complete"&&a!="loaded")return;clearTimeout(t);try{Typekit.load(config)}catch(b){}};var s=document.getElementsByTagName("script")[0];s.parentNode.insertBefore(tk,s)
+        })();
+      </script>
+    
+  </head>
+  <body><div id="container">
+  <div id="nav">
+    
+      <div id="header">
+        <a href="#" id="logo">undefined</a>
+      </div>
+    
+    <ul id="sections">
+      
+    </ul>
+    
+    
+  </div>
+  <div id="content">
+    
+    <p>When writing automated test cases, you often want to verify that particular condition is true. When it isn&#39;t, you want a meaningful exception to be thrown, failing the test case. Using Bumblebee, these verifications are performed using extension methods.</p>
+<p>The most versatile form of verification is the <code>Verify</code> method. This method can be called at any time during your test case. It&#39;s parameter is a predicate; a function that returns true or false. The function you pass to <code>Verify</code> takes one parameter, the object that called verify. The function is typically created anonymously with a lambda expression. Here is an example.</p>
+<pre><code class="lang-c#">var s = <span class="string">"foo"</span><span class="comment">;</span>
+s
+<span class="preprocessor">.Verify</span>(<span class="built_in">x</span> =&gt; <span class="built_in">x</span><span class="preprocessor">.Length</span> == <span class="number">3</span>)
+<span class="preprocessor">.Verify</span>(<span class="built_in">x</span> =&gt; <span class="built_in">x</span><span class="preprocessor">.EndsWith</span>(<span class="string">"o"</span>))<span class="comment">;</span></code></pre>
+<p>The <code>x</code> variable is simply our name for the parameter that the predicate accepts. Think of the lambda expression inside of the verification like this:</p>
+<pre><code class="lang-c#"><span class="keyword">public</span> <span class="keyword">bool</span> LengthIsThree(<span class="keyword">string</span> x)
+{
+    <span class="keyword">return</span> x.Length == <span class="number">3</span>;
+}</code></pre>
+<p><code>Verify</code> takes whatever object called it and passes it into your function. After performing the verification, it returns the object that called it. This is what allows you to chain verifications together.</p>
+<h3 id='null/adding-readability' id="adding-readability">Adding Readability</h3 id='null/adding-readability'>
+<p>To make our test cases more readable, we can add a string argument describing what we are verifying, like so:</p>
+<pre><code class="lang-c#">var s = <span class="string">"foo"</span><span class="comment">;</span>
+s
+<span class="preprocessor">.Verify</span>(<span class="string">"that the length is 3"</span>, <span class="built_in">x</span> =&gt; <span class="built_in">x</span><span class="preprocessor">.Length</span> == <span class="number">3</span>)
+<span class="preprocessor">.Verify</span>(<span class="string">"that the string ends with 'o'"</span>, <span class="built_in">x</span> =&gt; <span class="built_in">x</span><span class="preprocessor">.EndsWith</span>(<span class="string">"o"</span>))<span class="comment">;</span></code></pre>
+<p>Adding these strings makes it easy to read through the verifications, and adds a level of self-documentation. In addition, when a verification fails, the failure message will be representative of what happened. Instead of &quot;Unable to verify custom verification&quot;, you will get a much more helpful error message, &quot;Unable to verify that the length is 3&quot;.</p>
+<p>Another way to add readability to your verifications is to leverage your own preferred assertion library.  The <code>VerifyThat</code> method takes whatever object called it and passes it into your assertion action.  Below is an example using assertions from the <a href="http://nunit.org">NUnit</a> and <a href="https://github.com/dennisdoomen/fluentassertions/wiki">FluentAssertions</a> libraries.</p>
+<pre><code class="lang-c#">var s = <span class="string">"foo"</span><span class="comment">;</span>
+s
+<span class="preprocessor">.VerifyThat</span>(<span class="built_in">x</span> =&gt; Assert<span class="preprocessor">.IsTrue</span>(<span class="built_in">x</span><span class="preprocessor">.StartsWith</span>(<span class="string">"f"</span>))
+<span class="preprocessor">.VerifyThat</span>(<span class="built_in">x</span> =&gt; <span class="built_in">x</span><span class="preprocessor">.Should</span>()<span class="preprocessor">.Contain</span>(<span class="string">"o"</span>))<span class="comment">;</span></code></pre>
+<h3 id='null/verifying-the-presence-or-absence-of-elements' id="verifying-the-presence-or-absence-of-elements">Verifying the Presence or Absence of Elements</h3 id='null/verifying-the-presence-or-absence-of-elements'>
+<p>There are some additional verification extension methods that handle more specific situations. Say we wanted to make sure that an error message has appeared on the site, with an ID of &quot;errorMessage&quot;. We can do so with the following method:</p>
+<pre><code class="lang-c#"><span class="keyword">...</span>
+.VerifyPresenceOf(<span class="string">"an error message"</span>, By.Id(<span class="string">"errorMessage"</span>));</code></pre>
+<p>Like with <code>Verify</code>, we can add a string as the first argument to describe in English what we are verifying. Similarly we could make sure that there is no such error message:</p>
+<pre><code class="lang-c#"><span class="keyword">...</span>
+.VerifyAbsenceOf(<span class="string">"an error message"</span>, By.Id(<span class="string">"errorMessage"</span>));</code></pre>
+<h3 id='null/convenience-verifications' id="convenience-verifications">Convenience Verifications</h3 id='null/convenience-verifications'>
+<p>Bumblebee comes with some convenience verification methods that only work on some types. For example, here are some verifications that can only be performed on things with text, that is, elements that implement the <code>IHasText</code> interface.</p>
+<pre><code class="lang-c#">.SomeTextField
+.VerifyText(<span class="string">"Verify this text matches exactly"</span>)
+.VerifyTextContains(<span class="string">"Verify the element's text contains this text"</span>)
+.VerifyTextMismatch(<span class="string">"Verify the element's text does not match this text"</span>)
+<span class="keyword">...</span></code></pre>
+<p>These are merely convenience methods. For example, the examples above could more verbosely be written like this:</p>
+<pre><code class="lang-c#">.SomeTextField
+.Verify(hasText =&gt; hasText.Text == <span class="string">"Verify this text matches exactly"</span>)
+.Verify(hasText =&gt; hasText.Text.Contains(<span class="string">"Verify the element's text contains this text"</span>))
+.Verify(hasText =&gt; hasText.Text != <span class="string">"Verify the element's text does not match this text"</span>)
+<span class="keyword">...</span></code></pre>
+<p>When more specific verifications are required, you can also fall back to using lambda expressions. If you find yourself using very similar lambda expressions frequently, it would be a good idea to make your own verification method. Look at the Bumblebee source in Extensions/Verification.cs for examples.</p>
+
+  </div>
+</div>
+</body>
+</html>
