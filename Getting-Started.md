@@ -62,3 +62,33 @@ public class LoggedInPage : WebBlock
   }
 }
 ```
+
+### 3. Scripting the Test
+After the page/blocks have been created, you can now reference them within a test.
+
+```csharp
+[TestFixture]
+public class LoginTests
+{
+  [Test]
+  public void given_valid_credentials_when_logging_in_then_logged_in()
+  {
+    Threaded<Session>
+      .With<InternetExplorer>()
+      .NavigateTo<LoggedOutPage>("http://www.reddit.com")
+      .Email.EnterText("bumblebeeexample")
+      .Password.EnterText("123abc!!")
+      .LoginButton.Click()
+      .VerifyPresenceOf("the logout link", By.CssSelector(".user a"));
+  }
+
+  ///The tear down operation is needed in case there is a failure during the test.  The Session will need to be
+  ///cleaned up.
+  [TearDown]
+  public void TearDown()
+  {
+    Threaded<Session>
+      .End();
+  }
+}
+```
