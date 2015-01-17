@@ -9,6 +9,7 @@
     * [Current Block](./Blocks/#current-block)
   * [Elements](./Elements)
   * [Sessions](./Sessions)
+  * [Driver Environments](./Driver-Environments)
   * [Using Linq](./Using-Linq)
   * [Conveniences](./Conveniences)
     * [Pause](./Conveniences/#pause)
