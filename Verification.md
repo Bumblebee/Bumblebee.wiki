@@ -5,16 +5,26 @@ The most versatile form of verification is the `Verify` method. This method can 
 ```c#
 var s = "foo";
 s
-.Verify(x => x.Length == 3)
-.Verify(x => x.EndsWith("o"));
+  .Verify(x => x.Length == 3)
+  .Verify(x => x.EndsWith("o"));
 ```
 
-The `x` variable is simply our name for the parameter that the predicate accepts. Think of the lambda expression inside of the verification like this:
+The `x` variable is simply our name for the parameter that the predicate accepts. A lambda expression is really just an anonymous form of a function that takes in parameters and returns values.  For example, you could express the previous code as follows:
 
 ```c#
+var s = "foo";
+s
+  .Verify(LengthIsThree)
+  .Verify(EndsWithO);
+
 public bool LengthIsThree(string x)
 {
-    return x.Length == 3;
+  return x.Length == 3;
+}
+
+public bool EndsWithO(string x)
+{
+  return x.EndsWith("o");
 }
 ```
 
