@@ -13,5 +13,7 @@
     * [Pause](./Conveniences/#pause)
     * [Hover](./Conveniences/#hover)
     * [Current Block](./Conveniences/#current-block)
+    * [Verification](./Conveniences/#verification)
+    * [Drag and Drop](./Conveniences/#drag-and-drop)
 * [Dependencies](./Dependencies)
 * [Verification](./Verification)
