@@ -15,6 +15,8 @@ public class HomePage : Block
 
 BaseBlock here is a base type that is not provided by Bumblebee, but extends Block. It is the base block for this project. See the section on [block scope](https://github.com/patrickherrmann/Bumblebee/wiki/#block-scope) for an explanation.
 
+[Top](./Blocks)
+
 ###Block Scope
 
 Each block is associated with an HTML tag (an element in the DOM). All selectors within the block search within the block by searching only within its corresponding tag. By default, the scope of a block is that of its parent class. To narrow the scope of the block, set the *Tag* property in the constructor of the block. For example, say the user search mechanism is on several different pages, but is always wrapped in a *div* with class "userSearch". We should create a block to represent it.
@@ -105,6 +107,8 @@ Session.NavigateTo<HomePage>(url)
 
 [Top](https://github.com/patrickherrmann/Bumblebee/wiki)
 
+[Top](./Blocks)
+
 ###Specific Blocks
 
 Child blocks are cool, and so is using linq to play with lists of elements. There's no reason we can't play with lists of blocks! Here's an example where we might do that.
@@ -168,3 +172,5 @@ Session.NavigateTo<HomePage>(url)
 This gives the automation script the power to interact with anything on the page, using very little code.
 
 Because specific blocks require an element to clarify which block you're talking about, specific blocks cannot be the target of elements (you should never write `IClickable<UserTableRow>` because it wouldn't know which row to give you or how). The exception is from inside the specific block itself (inside *UserTableRow* we have `ISelectBox<UserTableRow>`), in which case Bumblebee understands that the only element you could logically be referring to is the parent one (itself).
+
+[Top](./Blocks)
