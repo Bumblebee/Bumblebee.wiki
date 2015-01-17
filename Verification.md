@@ -63,7 +63,7 @@ s
 .VerifyThat(x => x.Should().Contain("o"));
 ```
 
-### Verifying the Presence or Absence of Elements
+### Verifying Presence
 
 There are some additional verification extension methods that handle more specific situations. Say we wanted to make sure that an error message has appeared on the site, with an ID of "errorMessage". We can do so with the following method:
 
