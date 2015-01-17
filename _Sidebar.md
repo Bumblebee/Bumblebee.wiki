@@ -11,5 +11,7 @@
   * [Using Linq](./Using-Linq)
   * [Conveniences](./Conveniences)
     * [Pause](./Conveniences/#pause)
+    * [Hover](./Conveniences/#hover)
+    * [Current Block](./Conveniences/#current-block)
 * [Dependencies](./Dependencies)
 * [Verification](./Verification)
