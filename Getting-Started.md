@@ -46,7 +46,7 @@ public class LoggedInPage : WebBlock
 {
   public LoggedInPage(Session session) : base(session)
   {
-    // Wait until we're logged in, then reselect the body to keep the DOM fresh
+    // Wait until we're logged in, then re-select the body to keep the DOM fresh
     Wait.Until(driver => driver.GetElement(By.CssSelector(".user a")));
     Tag = Session.Driver.GetElement(By.TagName("body"));
   }
