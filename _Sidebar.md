@@ -2,5 +2,6 @@
 * [Benefits](./Benefits)
 * [Getting Started](./GettingStarted)
 * [Concepts](./Concepts)
+ * [Blocks](./Blocks)
 * [Dependencies](./Dependencies)
 * [Verification](./Verification)
