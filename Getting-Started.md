@@ -51,9 +51,9 @@ public class LoggedInPage : WebBlock
     Tag = Session.Driver.GetElement(By.TagName("body"));
   }
 
-  public IClickable<WebBlock> Profile
+  public IClickable<LoggedInPage> Profile
   {
-    get { return new Clickable<WebBlock>(this, By.CssSelector(".user a")); }
+    get { return new Clickable<LoggedInPage>(this, By.CssSelector(".user a")); }
   }
 
   public IClickable<LoggedOutPage> Logout
