@@ -7,8 +7,6 @@ Bumblebee is a .NET layer on top of the Selenium browser automation framework th
 -   Parallelization mindfulness
 -   Flexibility
 
-For help using Bumblebee, check out [the wiki page](https://github.com/patrickherrmann/Bumblebee/wiki) and feel free to contact me with any questions.
-
 ### Extensible Page Objects
 
 In the typical page object model, a class is build to represent a page. Each method indicates an action that can be performed on the page. While this is helpful for writing automations, it is not as expressive as it could be. 
