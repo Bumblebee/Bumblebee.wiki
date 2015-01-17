@@ -1,4 +1,6 @@
 * [Home](.)
 * [Benefits](./Benefits)
+* [Getting Started](./GettingStarted)
+* [Concepts](./Concepts)
 * [Dependencies](./Dependencies)
 * [Verification](./Verification)
