@@ -4,5 +4,6 @@
 * [Concepts](./Concepts)
  * [Blocks](./Blocks)
  * [Elements](./Elements)
+ * [Sessions](./Sessions)
 * [Dependencies](./Dependencies)
 * [Verification](./Verification)
