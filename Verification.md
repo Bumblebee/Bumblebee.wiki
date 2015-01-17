@@ -2,6 +2,8 @@ When writing automated test cases, you often want to verify that particular cond
 
 The most versatile form of verification is the `Verify` method. This method can be called at any time during your test case. It's parameter is a predicate; a function that returns true or false. The function you pass to `Verify` takes one parameter, the object that called verify. The function is typically created anonymously with a lambda expression.
 
+In addition, `Verify` takes whatever object called it and passes it into your function. After performing the verification, it returns the object that called it. This is what allows you to chain verifications together.
+
 Here is an example.
 
 ```c#
@@ -36,8 +38,6 @@ public bool EndsWithO(string x)
 ```
 
 Using this technique, you could make your code look more readable as well as avoid the use of lambda expressions.
-
-In addition, `Verify` takes whatever object called it and passes it into your function. After performing the verification, it returns the object that called it. This is what allows you to chain verifications together.
 
 ### Adding Readability
 
