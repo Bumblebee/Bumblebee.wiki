@@ -59,12 +59,32 @@ public class LoginPageTests
   public void given_invalid_login_when_logging_in_should_display_error()
   {
     Threaded<Session>
+      .With<InternetExplorer>()
       .NavigateTo<LoginPage>("http://someuri.org/login");
   } 
+
+  [TearDown]
+  public void TearDown()
+  {
+    Threaded<Session>
+      .End();
+  }
 }
 ```
 
-You can keep referencing the same Session in each and every method.  And if you are leveraging a test framework that spins off multiple threads running your tests, you can be assured that each Session is in it's own thread and safe.
+You can keep referencing the same Session in each and every method.  And if you are leveraging a test framework that spins off multiple threads running your tests, you can be assured that each Session is in it's own thread and safe from harm.
+
+In some cases, you will want to use a driver environment that does not have a default public constructor.  In those cases, you can pass in an instance to the With() method.
+
+```csharp
+[Test]
+public void given_invalid_login_when_logging_in_should_display_error()
+{
+  Threaded<Session>
+    .With(new LocalEnvironment(true))
+    .NavigateTo<LoginPage>("http://someuri.org/login");
+} 
+```
 
 ## Sharing Sessions
 Usually, during a test, you will want to share a *Session* across multiple methods.  There are a couple of ways of handling this.
