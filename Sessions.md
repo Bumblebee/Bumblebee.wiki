@@ -13,6 +13,57 @@ You can also assemble Sessions with one line, as long as the IDriverEnvironment 
 var session = new Session<InternetExplorer>();
 ```
 
+In order to make this reusable in your preferred test framework, you would want to create a base test fixture with this variable as protected.  Any derived classes could then reference this variable.
+
+```csharp
+//NOTE:  This example is with nunit.
+[TestFixture]
+public abstract class SessionFixture
+{
+  protected Session Session { get; set; }
+
+  [SetUp]
+  public void SetUp()
+  {
+    Session = new Session<InternetExplorer>();
+  }
+
+  [TearDown]
+  public void TearDown()
+  {
+    Session.End();
+  }
+}
+
+[TestFixture]
+public class LoginPageTests : SessionFixture
+{
+  [Test]
+  public void given_invalid_login_when_logging_in_should_display_error()
+  {
+    Session
+      .NavigateTo<LoginPage>("http://someuri.org/login");
+  }
+}
+```
+
+### Thread-Safe Session
+Depending on what test framework you are using, you may need to ensure thread-safe Sessions.  For instance, MbUnit allows for multiple tests to run at the same time.  Or you might be using a performance tool that will run multiple instances of the same test at the same time on multiple threads.  
+
+You can set that up manually as follows:
+
+```csharp
+ThreadLocal<Session> session = new ThreadLocal<Session>();
+```
+To use the session, you will need to reference the session.Value from then on.  Another more concise syntax built-in to the framework is as follows:
+
+```csharp
+Threaded<Session>
+  .With<InternetExplorer>();
+```
+
+You can keep referencing the 
+
 ## Sharing Sessions
 Usually, during a test, you will want to share a *Session* across multiple methods.  There are a couple of ways of handling this.
 
