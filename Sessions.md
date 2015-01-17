@@ -47,21 +47,25 @@ public class LoginPageTests : SessionFixture
 ```
 
 ### Thread-Safe Session
-Depending on what test framework you are using, you may need to ensure thread-safe Sessions.  For instance, MbUnit allows for multiple tests to run at the same time.  Or you might be using a performance tool that will run multiple instances of the same test at the same time on multiple threads.  
+The framework has a built-in, thread-safe method for establishing a Session that can be used across multiple methods within a test fixture or even across multiple fixtures on one thread without having to first construct it.  
 
-You can set that up manually as follows:
-
-```csharp
-ThreadLocal<Session> session = new ThreadLocal<Session>();
-```
-To use the session, you will need to reference the session.Value from then on.  Another more concise syntax built-in to the framework is as follows:
+An example is below.
 
 ```csharp
-Threaded<Session>
-  .With<InternetExplorer>();
+[TestFixture]
+public class LoginPageTests
+{
+  [Test]
+  public void given_invalid_login_when_logging_in_should_display_error()
+  {
+    Threaded<Session>
+      .NavigateTo<LoginPage>("http://someuri.org/login");
+      //VerifyThat();
+  } 
+}
 ```
 
-You can keep referencing the 
+You can keep referencing the same Session in each and every method.  And if you are leveraging a test framework that spins off multiple threads running your tests, you can be assured that each Session is in it's own thread and safe.
 
 ## Sharing Sessions
 Usually, during a test, you will want to share a *Session* across multiple methods.  There are a couple of ways of handling this.
