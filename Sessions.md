@@ -13,10 +13,9 @@ You can also assemble Sessions with one line, as long as the IDriverEnvironment 
 var session = new Session<InternetExplorer>();
 ```
 
-In order to make this reusable in your preferred test framework, you would want to create a base test fixture with this variable as protected.  Any derived classes could then reference this variable.
+In order to make this reusable in your preferred test framework, you would want to create a base test fixture with this variable as protected.  Any derived classes could then reference this variable.  The example below is for NUnit.
 
 ```csharp
-//NOTE:  This example is with nunit.
 [TestFixture]
 public abstract class SessionFixture
 {
