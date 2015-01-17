@@ -17,5 +17,7 @@
     * [Drag and Drop](./Conveniences/#drag-and-drop)
     * [Debug Printing](./Conveniences/#debug-printing)
     * [Frames](./Conveniences/#frames)
+    * [Alerts](./Conveniences/#alerts)
+    * [Storing Temporary Data](./Conveniences/#storing-temporary-data)
 * [Dependencies](./Dependencies)
 * [Verification](./Verification)
