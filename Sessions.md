@@ -60,7 +60,6 @@ public class LoginPageTests
   {
     Threaded<Session>
       .NavigateTo<LoginPage>("http://someuri.org/login");
-      //VerifyThat();
   } 
 }
 ```
