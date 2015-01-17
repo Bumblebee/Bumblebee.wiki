@@ -1,6 +1,8 @@
 When writing automated test cases, you often want to verify that particular condition is true. When it isn't, you want a meaningful exception to be thrown, failing the test case. Using Bumblebee, these verifications are performed using extension methods.
 
-The most versatile form of verification is the `Verify` method. This method can be called at any time during your test case. It's parameter is a predicate; a function that returns true or false. The function you pass to `Verify` takes one parameter, the object that called verify. The function is typically created anonymously with a lambda expression. Here is an example.
+The most versatile form of verification is the `Verify` method. This method can be called at any time during your test case. It's parameter is a predicate; a function that returns true or false. The function you pass to `Verify` takes one parameter, the object that called verify. The function is typically created anonymously with a lambda expression.
+
+Here is an example.
 
 ```c#
 var s = "foo";
@@ -9,7 +11,9 @@ s
   .Verify(x => x.EndsWith("o"));
 ```
 
-The `x` variable is simply our name for the parameter that the predicate accepts. A lambda expression is really just an anonymous form of a function that takes in parameters and returns values.  For example, you could express the previous code as follows:
+The `x` variable is simply our name for the parameter that the predicate accepts. A lambda expression is really just an anonymous form of a function that takes in parameters and returns values.  
+
+For example, you could express the previous code as follows:
 
 ```c#
 var s = "foo";
@@ -28,7 +32,9 @@ public bool EndsWithO(string x)
 }
 ```
 
-`Verify` takes whatever object called it and passes it into your function. After performing the verification, it returns the object that called it. This is what allows you to chain verifications together.
+Using this technique, you could make your code look more readable as well as avoid the use of lambda expressions.
+
+In addition, `Verify` takes whatever object called it and passes it into your function. After performing the verification, it returns the object that called it. This is what allows you to chain verifications together.
 
 ### Adding Readability
 
