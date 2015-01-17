@@ -9,7 +9,7 @@ var environment = new InternetExplorer();
 var session = new Session(environment);
 ```
 
-You can also assemble Sessions with one line, as long as the IDriverEnvironment you have chosen to use has a default constructor.
+You can also assemble [*Session*](../blob/master/Bumblebee/Setup/Session.cs) with one line, as long as the [*IDriverEnvironment*](../blob/master/Bumblebee/Setup/IDriverEnvironment.cs) you have chosen to use has a default constructor.
 
 ```csharp
 var session = new Session<InternetExplorer>();
@@ -52,7 +52,7 @@ public class LoginPageTests : SessionFixture
 ```
 
 ### Thread-Safe Sessions
-An alternative to creating a common base test fixture is to use a built-in, thread-safe method for establishing a Session that can be used across multiple methods within a test fixture or even across multiple fixtures on one thread without having to first construct it.  
+An alternative to creating a common base test fixture is to use a built-in, thread-safe method for establishing a [*Session*](../blob/master/Bumblebee/Setup/Session.cs) that can be used across multiple methods within a test fixture or even across multiple fixtures on one thread without having to first construct it.  
 
 An example is below.
 
@@ -78,7 +78,7 @@ public class LoginPageTests
 }
 ```
 
-You can keep referencing the same Session in each and every method.  And if you are leveraging a test framework that spins off multiple threads running your tests, you can be assured that each Session is in it's own thread and safe from harm.
+You can keep referencing the same [*Session*](../blob/master/Bumblebee/Setup/Session.cs) in each and every method.  And if you are leveraging a test framework that spins off multiple threads running your tests, you can be assured that each [*Session*](../blob/master/Bumblebee/Setup/Session.cs) is in it's own thread and safe from harm.
 
 In some cases, you will want to use a driver environment that does not have a default public constructor.  In those cases, you can pass in an instance to the With() method.
 
