@@ -66,7 +66,7 @@ public void TearDown()
 
 ### Built-in, Thread-safe
 
-The framework also has a built-in, thread-safe option for storing your session.  It is called Threaded%lt;Session> and does not force the user to set up before hand, nor does it require initialization.  The first time it is used, the system constructs the Session object and places it into a ThreadLocal<Session> variable.  This means that if two instances of this test are run by a performance tool that is trying to simulate the load of multiple users, each test will be in their own thread and will have their own Session instance. 
+The framework also has a built-in, thread-safe option for storing your session.  It is called ```Threaded<Session>``` and does not force the user to set up before hand, nor does it require initialization.  The first time it is used, the system constructs the Session object and places it into a ```ThreadLocal<Session>``` variable.  This means that if two instances of this test are run by a performance tool that is trying to simulate the load of multiple users, each test will be in their own thread and will have their own Session instance. 
 
 ```csharp
 public void Test()
