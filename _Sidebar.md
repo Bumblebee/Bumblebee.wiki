@@ -1,6 +1,6 @@
 * [Home](.)
 * [Benefits](./Benefits)
-* [Getting Started](./GettingStarted)
+* [Getting Started](./Getting-Started)
 * [Concepts](./Concepts)
   * [Blocks](./Blocks)
     * [Overview](./Blocks/#overview)
