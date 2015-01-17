@@ -52,7 +52,7 @@ public class LoginPageTests : SessionFixture
 ```
 
 ### Thread-Safe Sessions
-The framework has a built-in, thread-safe method for establishing a Session that can be used across multiple methods within a test fixture or even across multiple fixtures on one thread without having to first construct it.  
+An alternative to creating a common base test fixture is to use a built-in, thread-safe method for establishing a Session that can be used across multiple methods within a test fixture or even across multiple fixtures on one thread without having to first construct it.  
 
 An example is below.
 
