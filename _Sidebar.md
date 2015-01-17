@@ -3,5 +3,6 @@
 * [Getting Started](./GettingStarted)
 * [Concepts](./Concepts)
  * [Blocks](./Blocks)
+ * [Elements](./Elements)
 * [Dependencies](./Dependencies)
 * [Verification](./Verification)
