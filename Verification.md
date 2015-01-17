@@ -103,4 +103,4 @@ These are merely convenience methods. For example, the examples above could more
 ...
 ```
 
-When more specific verifications are required, you can also fall back to using lambda expressions. If you find yourself using very similar lambda expressions frequently, it would be a good idea to make your own verification method. Look at the Bumblebee source in Extensions/Verification.cs for examples.
+When more specific verifications are required, you can also fall back to using lambda expressions. If you find yourself using very similar lambda expressions frequently, it would be a good idea to make your own verification method. Look at the Bumblebee source at [*Verifications*](../blob/master/Bumblebee/Extensions/Verification.cs) for examples.
