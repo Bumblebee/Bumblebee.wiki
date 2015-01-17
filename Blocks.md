@@ -104,9 +104,6 @@ Session.NavigateTo<HomePage>(url)
     .SearchButton.Click()
     .ProfileLinks.First().Click();
 ```
-
-[Top](https://github.com/patrickherrmann/Bumblebee/wiki)
-
 [Top](./Blocks)
 
 ###Specific Blocks
