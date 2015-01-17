@@ -8,7 +8,7 @@
     * [Specific Blocks](./Blocks/#specific-blocks)
   * [Elements](./Elements)
   * [Sessions](./Sessions)
-  * [Using Linq](./UsingLinq)
+  * [Using Linq](./Using-Linq)
   * [Conveniences](./Conveniences)
 * [Dependencies](./Dependencies)
 * [Verification](./Verification)
