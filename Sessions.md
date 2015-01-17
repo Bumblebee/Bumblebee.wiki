@@ -91,7 +91,7 @@ In some cases, you will want to use a driver environment that does not have a de
 public void given_invalid_login_when_logging_in_should_display_error()
 {
   Threaded<Session>
-    .With(new LocalEnvironment(true))
+    .With(new InternetExplorer(TimeSpan.FromSeconds(5)))
     .NavigateTo<LoginPage>("http://someuri.org/login")
     .VerifyPresence(By.Id("invalidLoginMessage"));;
 } 
