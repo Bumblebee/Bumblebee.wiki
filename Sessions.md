@@ -1,4 +1,4 @@
-Before we can use our page objects, we need to set up our [*Session*](./blob/master/Bumblebee/Setup/Session.cs) object. Think of [*Session*](https://github.com/patrickherrmann/Bumblebee/blob/master/Bumblebee/Setup/Session.cs) as a browser instance. To construct one, we need to pass an instance of [*IDriverEnvironment*](https://github.com/patrickherrmann/Bumblebee/blob/master/Bumblebee/Setup/IDriverEnvironment.cs). A driver environment is responsible for creating a web driver instance based on some context. That context is up to you. Here's an example.
+Before we can use our page objects, we need to set up our [*Session*](../blob/master/Bumblebee/Setup/Session.cs) object. Think of [*Session*](https://github.com/patrickherrmann/Bumblebee/blob/master/Bumblebee/Setup/Session.cs) as a browser instance. To construct one, we need to pass an instance of [*IDriverEnvironment*](https://github.com/patrickherrmann/Bumblebee/blob/master/Bumblebee/Setup/IDriverEnvironment.cs). A driver environment is responsible for creating a web driver instance based on some context. That context is up to you. Here's an example.
 
 ```csharp
 var environment = new InternetExplorer();
