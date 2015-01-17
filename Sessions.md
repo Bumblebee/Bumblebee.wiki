@@ -23,7 +23,7 @@ In order to make this reusable in your preferred test framework, you would want 
 [TestFixture]
 public abstract class SessionFixture
 {
-  protected Session Session { get; set; }
+  protected Session Session { get; private set; }
 
   [SetUp]
   public void SetUp()
