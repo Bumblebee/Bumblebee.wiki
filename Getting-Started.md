@@ -92,3 +92,4 @@ After the page/blocks have been created, you can now reference them within a tes
         }
     }
 ```
+Now that you have completed your first Bumblebee automation, it's time to explore the concepts in more detail.  Good luck!  And let us know if you have questions or concerns [here](../issues).
