@@ -1,14 +1,14 @@
 Bumblebee
 =========
 In this page:
-*   [Overview](https://github.com/patrickherrmann/Bumblebee/wiki#overview)
-*   [Blocks](https://github.com/patrickherrmann/Bumblebee/wiki#blocks)
-*   [Elements](https://github.com/patrickherrmann/Bumblebee/wiki#elements)
-*   [Using Page Objects](https://github.com/patrickherrmann/Bumblebee/wiki#using-page-objects)
-*   [Using Linq](https://github.com/patrickherrmann/Bumblebee/wiki#using-linq)
-*   [Block Scope](https://github.com/patrickherrmann/Bumblebee/wiki#block-scope)
-*   [Specific Blocks](https://github.com/patrickherrmann/Bumblebee/wiki#specific-blocks)
-*   [Conveniences](https://github.com/patrickherrmann/Bumblebee/wiki#conveniences)
+*   [Overview](./#overview)
+*   [Blocks](./#blocks)
+*   [Elements](./#elements)
+*   [Using Page Objects](./#using-page-objects)
+*   [Using Linq](./#using-linq)
+*   [Block Scope](./#block-scope)
+*   [Specific Blocks](./#specific-blocks)
+*   [Conveniences](./#conveniences)
 
 Overview
 --------
