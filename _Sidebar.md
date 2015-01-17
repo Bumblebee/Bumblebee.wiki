@@ -22,6 +22,7 @@
     * [Adding Readability](./Verification/#adding-readability)
     * [VerifyThat](./Verification/#verifythat)
     * [Verifying Presence](./Verification/#verifying-presence)
+    * [Convenience Verifications](./Verification/#convenience-verifications)
   * [Using Linq](./Using-Linq)
   * [Conveniences](./Conveniences)
     * [Pause](./Conveniences/#pause)
