@@ -15,5 +15,7 @@
     * [Current Block](./Conveniences/#current-block)
     * [Verification](./Conveniences/#verification)
     * [Drag and Drop](./Conveniences/#drag-and-drop)
+    * [Debug Printing](./Conveniences/#debug-printing)
+    * [Frames](./Conveniences/#frames)
 * [Dependencies](./Dependencies)
 * [Verification](./Verification)
