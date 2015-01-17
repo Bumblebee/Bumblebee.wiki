@@ -19,5 +19,6 @@
     * [Frames](./Conveniences/#frames)
     * [Alerts](./Conveniences/#alerts)
     * [Storing Temporary Data](./Conveniences/#storing-temporary-data)
+    * [Playing Sound](./Conveniences/#playing-sound)
 * [Dependencies](./Dependencies)
 * [Verification](./Verification)
