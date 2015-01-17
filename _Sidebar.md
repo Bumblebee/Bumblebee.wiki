@@ -8,6 +8,8 @@
     * [Specific Blocks](./Blocks/#specific-blocks)
     * [Current Block](./Blocks/#current-block)
   * [Elements](./Elements)
+    * [The Interface](./Elements/#the-interface)
+    * [The Implementation](./Elements/#the-implementation)
   * [Sessions](./Sessions)
   * [Driver Environments](./Driver-Environments)
   * [Using Linq](./Using-Linq)
