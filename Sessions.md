@@ -1,8 +1,14 @@
-Before we can use our page objects, we need to set up our [*Session*](../blob/master/Bumblebee/Setup/Session.cs) object. Think of [*Session*](https://github.com/patrickherrmann/Bumblebee/blob/master/Bumblebee/Setup/Session.cs) as a browser instance. To construct one, we need to pass an instance of [*IDriverEnvironment*](https://github.com/patrickherrmann/Bumblebee/blob/master/Bumblebee/Setup/IDriverEnvironment.cs). A driver environment is responsible for creating a web driver instance based on some context. That context is up to you. Here's an example.
+Before we can use our page objects, we need to set up our [*Session*](../blob/master/Bumblebee/Setup/Session.cs) object. Think of [*Session*](../blob/master/Bumblebee/Setup/Session.cs) as a browser instance. To construct one, we need to pass an instance of [*IDriverEnvironment*](../blob/master/Bumblebee/Setup/IDriverEnvironment.cs). A driver environment is responsible for creating a web driver instance based on some context. That context is up to you. Here's an example.
 
 ```csharp
 var environment = new InternetExplorer();
 var session = new Session(environment);
+```
+
+You can also assemble Sessions with one line, as long as the IDriverEnvironment you have chosen to use has a default constructor.
+
+```csharp
+var session = new Session<InternetExplorer>();
 ```
 
 I would like to be able to run automations on my own machine, as well as on some remote grid. I'll create an environment implementation for each of these. *LocalEnvironment* generates a basic web driver for running local browser instances. *GridEnvironment* handles the creation of a remote driver. Now I can run my automations in either environment. Because *Session* takes an environment instead of an instance of *IWebDriver*, it is easy to set up parallelization where multiple sessions are running simultaniously.
