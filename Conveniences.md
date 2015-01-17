@@ -6,12 +6,6 @@ Call *Pause(int miliseconds)* at any point in your automation and execution will
 
 To hover over any element, call *Hover(int miliseconds)* to hover the mouse over that element for the specified number of seconds. Like when pausing, scope will be returned to exactly where it was.
 
-### Current Block
-
-To continue an automation without continuing one long expression, use *Session.CurrentBlock* and pass the type of the page you're on. This is especially useful when setting up test cases. A suite of tests might start out the same; they go to the site and log in. Then the individual test cases can pick up from there with `Session.CurrentBlock<LoggedInPage>...`.
-
-Similarly, if you want to switch focus to a different block you can do it inline with `ScopeTo<SomePage>`.
-
 ### Verification
 
 Perform verifications from within your automation expression. Scope returns to where it was before the call. There are specific verification methods for verifying the presence or absence of an element, verifying the text of an element, and verifying the selected/unselected status of an option. For a greater degree of flexibility, you can call *Verify* at any point in your test case, and give a predicate to verify in the form of a lambda expression. The parameter of the lambda expression is the calling object.
