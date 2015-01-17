@@ -14,6 +14,8 @@ PM> Install-Package Selenium.WebDriver.IEDriver
 ### 2. Create Page/Blocks
 The next step is to create the page/blocks that you want to use to represent the pages that you will interact with during the test automation.  In this case, we would like to create a LoggedOutPage and LoggedInPage for the http://www.reddit.com site.
 
+##### LoggedOutPage.cs
+
 ```csharp
 public class LoggedOutPage : WebBlock
 {
@@ -36,8 +38,10 @@ public class LoggedOutPage : WebBlock
     get { return new Clickable<LoggedInPage>(this, By.TagName("button")); }
   }
 }
+```
 
-
+##### LoggedInPage.cs
+```csharp
 public class LoggedInPage : WebBlock
 {
   public LoggedInPage(Session session) : base(session)
