@@ -23,19 +23,19 @@ public class LoggedOutPage : WebBlock
   {
   }
 
-  public ITextField<LoginArea> Email
+  public ITextField<LoggedOutPage> Email
   {
-    get { return new TextField<LoginArea>(this, By.Name("user")); }
+    get { return new TextField<LoggedOutPage>(this, By.Name("user")); }
   }
 
-  public ITextField<LoginArea> Password
+  public ITextField<LoggedOutPage> Password
   {
-    get { return new TextField<LoginArea>(this, By.Name("passwd")); }
+    get { return new TextField<LoggedOutPage>(this, By.Name("passwd")); }
   }
 
-  public IClickable<LoggedInPage> LoginButton
+  public IClickable LoginButton
   {
-    get { return new Clickable<LoggedInPage>(this, By.TagName("button")); }
+    get { return new Clickable(this, By.TagName("button")); }
   }
 }
 ```
@@ -68,27 +68,27 @@ After the page/blocks have been created, you can now reference them within a tes
 
 ```csharp
 [TestFixture]
-public class LoginTests
-{
-  [Test]
-  public void given_valid_credentials_when_logging_in_then_logged_in()
-  {
-    Threaded<Session>
-      .With<InternetExplorer>()
-      .NavigateTo<LoggedOutPage>("http://www.reddit.com")
-      .Email.EnterText("bumblebeeexample")
-      .Password.EnterText("123abc!!")
-      .LoginButton.Click()
-      .VerifyPresenceOf("the logout link", By.CssSelector(".user a"));
-  }
+    public class LoginTests
+    {
+        [Test]
+        public void given_valid_credentials_when_logging_in_then_logged_in()
+        {
+            Threaded<Session>
+              .With<InternetExplorer>()
+              .NavigateTo<LoggedOutPage>("http://www.reddit.com")
+              .Email.EnterText("bumblebeeexample")
+              .Password.EnterText("123abc!!")
+              .LoginButton.Click<LoggedInPage>()
+              .VerifyPresenceOf("the logout link", By.CssSelector(".user a"));
+        }
 
-  ///The tear down operation is needed in case there is a failure during the test.  The Session will need to be
-  ///cleaned up.
-  [TearDown]
-  public void TearDown()
-  {
-    Threaded<Session>
-      .End();
-  }
-}
+        ///The tear down operation is needed in case there is a failure during the test.  The Session will need to be
+        ///cleaned up.
+        [TearDown]
+        public void TearDown()
+        {
+            Threaded<Session>
+              .End();
+        }
+    }
 ```
