@@ -15,7 +15,7 @@ public class HomePage : Block
 
 BaseBlock here is a base type that is not provided by Bumblebee, but extends Block. It is the base block for this project. See the section on [block scope](./#block-scope) for an explanation.
 
-[Top](.)
+[Top](./Blocks)
 
 ### Block Scope
 
