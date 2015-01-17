@@ -10,3 +10,51 @@ PM> Install-Package NUnit -Version 2.6.4
 PM> Install-Package Bumblebee.Automation
 PM> Install-Package Selenium.WebDriver.IEDriver
 ```
+
+### 2. Create Page/Blocks
+The next step is to create the page/blocks that you want to use to represent the pages that you will interact with during the test automation.  In this case, we would like to create a LoggedOutPage and LoggedInPage for the http://www.reddit.com site.
+
+```csharp
+public class LoggedOutPage : WebBlock
+{
+  public LoggedOutPage(Session session) : base(session)
+  {
+  }
+
+  public ITextField<LoginArea> Email
+  {
+    get { return new TextField<LoginArea>(this, By.Name("user")); }
+  }
+
+  public ITextField<LoginArea> Password
+  {
+    get { return new TextField<LoginArea>(this, By.Name("passwd")); }
+  }
+
+  public IClickable<LoggedInPage> LoginButton
+  {
+    get { return new Clickable<LoggedInPage>(this, By.TagName("button")); }
+  }
+}
+
+
+public class LoggedInPage : WebBlock
+{
+  public LoggedInPage(Session session) : base(session)
+  {
+    // Wait until we're logged in, then reselect the body to keep the DOM fresh
+    Wait.Until(driver => driver.GetElement(By.CssSelector(".user a")));
+    Tag = Session.Driver.GetElement(By.TagName("body"));
+  }
+
+  public IClickable<WebBlock> Profile
+  {
+    get { return new Clickable<WebBlock>(this, By.CssSelector(".user a")); }
+  }
+
+  public IClickable<LoggedOutPage> Logout
+  {
+    get { return new Clickable<LoggedOutPage>(this, By.LinkText("logout")); }          
+  }
+}
+```
