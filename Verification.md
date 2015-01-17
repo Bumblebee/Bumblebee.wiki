@@ -16,10 +16,13 @@ The `x` variable is simply our name for the parameter that the predicate accepts
 For example, you could express the previous code as follows:
 
 ```c#
-var s = "foo";
-s
-  .Verify(LengthIsThree)
-  .Verify(EndsWithO);
+public void Test()
+{
+  var s = "foo";
+  s
+    .Verify(LengthIsThree)
+    .Verify(EndsWithO);
+}
 
 public bool LengthIsThree(string x)
 {
