@@ -10,5 +10,6 @@
   * [Sessions](./Sessions)
   * [Using Linq](./Using-Linq)
   * [Conveniences](./Conveniences)
+    * [Pause](./Conveniences/#pause)
 * [Dependencies](./Dependencies)
 * [Verification](./Verification)
