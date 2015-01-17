@@ -1,3 +1,5 @@
+### Constructing Sessions
+
 Before we can use our page/block objects, we need to set up a browser [*Session*](../blob/master/Bumblebee/Setup/Session.cs). To construct one, you will need to provide a driver environment, which is any class that implements the [*IDriverEnvironment*](../blob/master/Bumblebee/Setup/IDriverEnvironment.cs) interface.  You can learn more about driver environments [here](./Driver-Environments).
 
 For the example below, we are using a built-in environment called [*InternetExplorer*](../blob/master/Bumblebee/Setup/DriverEnvironments/InternetExplorer.cs).
@@ -12,6 +14,8 @@ You can also assemble Sessions with one line, as long as the IDriverEnvironment 
 ```csharp
 var session = new Session<InternetExplorer>();
 ```
+
+### Session Fixtures
 
 In order to make this reusable in your preferred test framework, you would want to create a base test fixture with this variable as protected.  Any derived classes could then reference this variable.  The example below is for NUnit.
 
