@@ -1,4 +1,4 @@
-** Overview
+##Overview
 
 A block is an area on a web page. This could be an entire page, or a subset, like a tab menu, or a sidebar. Each block is represented by a class that extends *Block*. Blocks can contain child elements or child blocks. Each child is represented by a property in the parent block's class. Say we have some home page *HomePage*.
 
@@ -15,7 +15,7 @@ public class HomePage : Block
 
 BaseBlock here is a base type that is not provided by Bumblebee, but extends Block. It is the base block for this project. See the section on [block scope](https://github.com/patrickherrmann/Bumblebee/wiki/#block-scope) for an explanation.
 
-** Block Scope
+##Block Scope
 
 Each block is associated with an HTML tag (an element in the DOM). All selectors within the block search within the block by searching only within its corresponding tag. By default, the scope of a block is that of its parent class. To narrow the scope of the block, set the *Tag* property in the constructor of the block. For example, say the user search mechanism is on several different pages, but is always wrapped in a *div* with class "userSearch". We should create a block to represent it.
 
@@ -105,7 +105,7 @@ Session.NavigateTo<HomePage>(url)
 
 [Top](https://github.com/patrickherrmann/Bumblebee/wiki)
 
-** Specific Blocks
+##Specific Blocks
 
 Child blocks are cool, and so is using linq to play with lists of elements. There's no reason we can't play with lists of blocks! Here's an example where we might do that.
 
