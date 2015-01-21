@@ -67,7 +67,7 @@ s
 
 ### Verifying Presence
 
-There are some additional verification extension methods that handle more specific situations.  Say we wanted to make sure that an error message has appeared on the site, with an ID of "errorMessage".  We can do so by passing the selector or by passing both the selector and a description of the element we are trying to find.
+There are some additional verification extension methods that handle more specific situations.  Say we wanted to make sure that an error message has appeared on the site, with an ID of "errorMessage".  We can do so by passing the selector.
 
 ```c#
 ...
@@ -75,7 +75,13 @@ There are some additional verification extension methods that handle more specif
 .VerifyPresenceOf("an error message", By.Id("errorMessage"));
 ```
 
-Like with `Verify`, we can add a string as the first argument to describe in English what we are verifying. Similarly we could make sure that there is no such error message:
+Like with `Verify`, we can add a string as the first argument to describe in English what we are verifying. 
+
+```c#
+...
+.VerifyPresence(By.Id("errorMessage"));
+```
+Similarly we could make sure that there is no such error message:
 
 ```c#
 ...
