@@ -67,7 +67,7 @@ s
 
 ### Verifying Presence
 
-There are some additional verification extension methods that handle more specific situations. Say we wanted to make sure that an error message has appeared on the site, with an ID of "errorMessage". We can do so with the following method:
+There are some additional verification extension methods that handle more specific situations.  Say we wanted to make sure that an error message has appeared on the site, with an ID of "errorMessage".  We can do so by passing the selector or by passing both the selector and a description of the element we are trying to find.
 
 ```c#
 ...
