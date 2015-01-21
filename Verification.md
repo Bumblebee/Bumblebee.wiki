@@ -62,7 +62,7 @@ Another way to add readability to your verifications is to leverage your own pre
 var s = "foo";
 s
 .VerifyThat(x => Assert.IsTrue(x.StartsWith("f")) //nunit
-.VerifyThat(x => x.Should().Contain("o")); //fluent assertions
+.VerifyThat(x => x.Should().Contain("o"));        //fluent assertions
 ```
 
 ### Verifying Presence
