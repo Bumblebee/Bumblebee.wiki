@@ -71,6 +71,7 @@ There are some additional verification extension methods that handle more specif
 
 ```c#
 ...
+.VerifyPresence(By.Id("errorMessage"))
 .VerifyPresenceOf("an error message", By.Id("errorMessage"));
 ```
 
@@ -78,6 +79,7 @@ Like with `Verify`, we can add a string as the first argument to describe in Eng
 
 ```c#
 ...
+.VerifyAbsence(By.Id("errorMessage"))
 .VerifyAbsenceOf("an error message", By.Id("errorMessage"));
 ```
 
