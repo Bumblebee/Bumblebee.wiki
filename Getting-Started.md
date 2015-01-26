@@ -6,7 +6,7 @@ In order to run the example, you will need to create a project in Visual Studio 
 For the purpose of this tutorial, we will install [NUnit](https://www.nuget.org/packages/NUnit/2.6.4), [Bumblebee](https://www.nuget.org/packages/Bumblebee.Automation/), and the [Internet Explorer web driver] (https://www.nuget.org/packages/Selenium.WebDriver.IEDriver/).  You can do this by running the following commands at the package manager console or by selecting the packages via the *Tools/NuGet Package Manager/Manage NuGet Packages for Solution* dialog.
 
 ```
-PM> Install-Package NUnit -Version 2.6.4
+PM> Install-Package NUnit
 PM> Install-Package Bumblebee.Automation
 PM> Install-Package Selenium.WebDriver.IEDriver
 ```
