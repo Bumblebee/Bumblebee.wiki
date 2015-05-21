@@ -1,3 +1,5 @@
+![Bumblebee](https://avatars1.githubusercontent.com/u/10162916?v=3&s=100 "Bumblebee")
+
 Bumblebee is a .NET layer on top of the Selenium browser automation framework that allows for the standardized creation of page objects, even for dynamic web pages.  
 
 Like other [page object models](https://code.google.com/p/selenium/wiki/PageObjects), Bumblebee divides testing into two parts. The page objects model the subject of the testing, and the automation uses the page objects to tell the browser what to do.
