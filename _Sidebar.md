@@ -13,6 +13,7 @@
   * [Elements](./Elements)
     * [The Interface](./Elements#the-interface)
     * [The Implementation](./Elements#the-implementation)
+    * [Tables](./Elements#tables)
   * [Sessions](./Sessions)
     * [Constructing Sessions](./Sessions#constructing-sessions)
     * [Session Fixtures](./Sessions#session-fixtures)
