@@ -18,6 +18,8 @@
     * [Constructing Sessions](./Sessions#constructing-sessions)
     * [Session Fixtures](./Sessions#session-fixtures)
     * [Thread-Safe Sessions](./Sessions#thread-safe-sessions)
+    * [Screen Capture](./Sessions#screen-capture)
+  * [Settings](./Settings)
   * [Driver Environments](./Driver-Environments)
     * [Built-In Environments](./Driver-Environments#built-in-environments)
     * [Custom Environments](./Driver-Environments#custom-environments)
