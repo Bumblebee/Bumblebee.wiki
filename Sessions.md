@@ -97,4 +97,7 @@ public void given_invalid_login_when_logging_in_should_display_error()
 } 
 ```
 
+### Screen Capture
+TODO
+
 [Top](./Sessions)
