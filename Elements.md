@@ -89,6 +89,24 @@ public class HomePage : Page
 }
 ```
 
+### Text Fields
+A TextField class is typically is used to represent an input element of text, date, or numeric type or a textarea element.
+
+* #### AppendText(string text)
+This method allows users to add text to the end of any existing text within a text field.
+
+* #### EnterText(string text)
+This method clears any existing text for a text field and then adds the text to the field.
+
+* #### Press(Key key)
+This method allows users to press single keys in a text field including key combinations.  For example,
+
+```csharp
+myPage.Press(Key.A);
+myPage.Press(Key.Control + Key.C);
+myPage.Press(Key.Control + Key.Alt + Key.Delete);
+```
+
 ### Tables
 TODO
 
