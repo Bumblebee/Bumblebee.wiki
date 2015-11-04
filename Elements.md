@@ -108,6 +108,46 @@ myPage.Press(Key.Control + Key.Alt + Key.Delete);
 ```
 
 ### Tables
-TODO
+Tables is meant to be a simple set of abstractions for tables within your HTML.  If your application is using the basic HTML 4.0 tables as shown below:
+
+```html
+<table id="myTable">
+  <thead>
+    <th>First Name</th>
+    <th>Last Name</th>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Todd</td>
+      <td>Meinershagen</td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr>
+      <td>Number of People:</td>
+      <td>1</td>
+    </tr>
+  </tfoot>
+</table>
+```
+
+You can then represent as an ITable with the Table implementation like so:
+
+```csharp
+public class TablePage : WebBlock
+{
+  public ITable MyTable 
+  {
+    get { return new Table(this, By.Id("myTable"));
+  }
+}
+
+//Using the Page in Test Scripts
+NavigateTo<TablePage>("http://urltopage.com")
+  .Table
+  .VerifyThat(t => t.Headers[0].Should().Be("First Name"))
+  .VerifyThat(t => t.Rows.First()["Last Name"].Should().Be("Meinershagen"))
+  .VerifyThat(t => t.Footer[1].Should().Be("1");
+```
 
 [Top](./Elements)
