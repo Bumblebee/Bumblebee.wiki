@@ -108,7 +108,7 @@ myPage.Press(Key.Control + Key.Alt + Key.Delete);
 ```
 
 ### Tables
-Tables is meant to be a simple set of abstractions for tables within your HTML.  If your application is using the basic HTML 4.0 tables as shown below:
+Tables are meant to be a simple set of abstractions for tables within your HTML.  If your application is using the basic HTML 4.0 tables as shown below:
 
 ```html
 <table id="myTable">
