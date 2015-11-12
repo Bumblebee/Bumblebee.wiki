@@ -113,8 +113,10 @@ Tables are meant to be a simple set of abstractions for tables within your HTML.
 ```html
 <table id="myTable">
   <thead>
-    <th>First Name</th>
-    <th>Last Name</th>
+    <tr>
+      <th>First Name</th>
+      <th>Last Name</th>
+    </tr>
   </thead>
   <tbody>
     <tr>
